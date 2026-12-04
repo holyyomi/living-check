@@ -521,7 +521,7 @@
   function resultText(){
     if(!last) return "";
     var sz = SIZE[last.s], dt = WHEN[last.w], wr = WORRY[last.c];
-    var avg = Math.round(sz.avg*dt.f/1000)*1000;
+    var avg = Math.round(sz.avg*dt.f/10000)*10000;
     return "내 이사 견적 10초 진단\n"+
       "· 집: "+sz.lb+" (포장이사)\n"+
       "· 날짜: "+dt.lb+"\n"+
