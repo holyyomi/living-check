@@ -375,7 +375,7 @@
 
   function headText(sz){
     if(state.w === "we" || state.w === "holy"){
-      var avg = Math.round(sz.avg * WHEN[state.w].f / 1000) * 1000;
+      var avg = Math.round(sz.avg * WHEN[state.w].f / 10000) * 10000;
       return WHEN[state.w].short+" "+sz.nm+"<br>평균 <span class=\"nw\">"+man(avg)+"원</span>입니다";
     }
     return sz.nm+" 포장이사<br>평균 <span class=\"nw\">"+man(sz.avg)+"원</span>입니다";
@@ -390,12 +390,12 @@
     var sz = SIZE[state.s], dt = WHEN[state.w], wr = WORRY[state.c];
     last = {s:state.s, w:state.w, c:state.c};
 
-    var nowAvg = Math.round(sz.avg * dt.f / 1000) * 1000;
+    var nowAvg = Math.round(sz.avg * dt.f / 10000) * 10000;
     var wdAvg = sz.avg;
     var cmpFrom, cmpTo;
     if(state.w === "wd" || state.w === "tbd"){
       cmpFrom = {who:"평일 오전", val:man(wdAvg)+"원"};
-      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(wdAvg*1.15/1000)*1000)+"원"};
+      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(wdAvg*1.15/10000)*10000)+"원"};
     } else {
       cmpFrom = {who:dt.lb+" 기준", val:man(nowAvg)+"원"};
       cmpTo = {who:"평일로 옮기면", val:man(wdAvg)+"원"};
