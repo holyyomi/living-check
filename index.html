@@ -313,7 +313,7 @@
 
   function esc(s){return String(s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function man(won){
-    var manEok = Math.round(won/10000);
+    var manEok = Math.floor(won/10000);
     var cheon = Math.round((won - manEok*10000)/1000);
     if(cheon >= 10){ manEok += 1; cheon = 0; }
     if(cheon <= 0) return manEok + "만";
