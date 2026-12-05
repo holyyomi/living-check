@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>이사 견적 10초 자가진단 — 내 집 이사비, 적정한가?</title>
-<meta name="description" content="집 크기와 이사 날짜 세 가지만 고르면, 2026년 실제 견적 평균과 당일 추가로 붙는 돈, 입주청소 비용까지 한 번에 정리해 드립니다.">
-<meta property="og:title" content="내 이사비, 적정한가? 10초 자가진단">
-<meta property="og:description" content="3문항, 10초. 실제 견적 집계로 보는 우리 집 이사비와 추가요금 항목.">
+<title>이사 견적 진단 10초 — 렌탈 위약금·인터넷 약정까지 한 번에</title>
+<meta name="description" content="집 크기와 이사 날짜, 렌탈·인터넷 계약 상태 네 가지만 고르면 이사비 평균과 렌탈 위약금, 인터넷 할인반환금까지 한 화면에서 계산해 드립니다.">
+<meta property="og:title" content="이사 견적·렌탈 위약금·인터넷 약정, 10초 진단">
+<meta property="og:description" content="4문항, 10초. 이사 날짜를 잡은 사람이 30일 안에 결정하는 세 계약을 한 번에 확인합니다.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://holyyomi.github.io/living-check/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,6 +29,7 @@
     --green-soft:#E3F1EC;
     --amber:#B4671F;
     --amber-soft:#FBEFE1;
+    --hl:#F6E27E;
     --shadow:0 18px 40px -28px rgba(12,40,32,.55);
     --shadow-soft:0 8px 22px -18px rgba(12,40,32,.5);
   }
@@ -47,6 +48,7 @@
       --green-soft:#162C25;
       --amber:#E0A15C;
       --amber-soft:#2A2016;
+      --hl:#5E5220;
       --shadow:0 20px 44px -26px rgba(0,0,0,.85);
       --shadow-soft:0 8px 22px -16px rgba(0,0,0,.8);
     }
@@ -73,11 +75,11 @@
     border-radius:999px;padding:4px 10px;white-space:nowrap;letter-spacing:.02em}
 
   /* 진행 */
-  .progress{display:flex;align-items:center;gap:7px;margin-bottom:24px}
+  .progress{display:flex;align-items:center;gap:6px;margin-bottom:24px}
   .seg{flex:1;height:3px;border-radius:999px;background:var(--line);overflow:hidden}
   .seg i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease}
   .seg.on i{width:100%}
-  .step-no{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .step-no{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:3px}
 
   /* 질문 */
   .q-kicker{font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.12em;margin:0 0 10px;text-transform:uppercase}
@@ -88,14 +90,13 @@
   .opts{display:grid;gap:9px;margin:0;padding:0;border:0}
   .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
     background:var(--card);color:inherit;border:1px solid var(--line);border-radius:14px;
-    padding:14px 15px;min-height:64px;font-family:inherit;font-size:16px;line-height:1.4;
+    padding:13px 15px;min-height:62px;font-family:inherit;font-size:16px;line-height:1.4;
     box-shadow:var(--shadow-soft);transition:transform .14s ease,border-color .18s ease,background .18s ease}
   .opt:active{transform:scale(.985)}
   .opt:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-  .opt .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;
-    font-size:12.5px;font-weight:800;letter-spacing:-0.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1}
-  .opt .ic svg{width:25px;height:25px}
-  .opt[aria-pressed="true"] .ic{background:var(--card)}
+  .opt .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;letter-spacing:-0.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1;text-align:center}
+  .opt .ic svg{width:24px;height:24px}
   .opt .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
   .opt .lb{font-weight:650;font-size:15.5px;letter-spacing:-0.015em}
   .opt .sm{font-size:12.5px;color:var(--ink-3);line-height:1.45}
@@ -109,79 +110,127 @@
     font-family:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px}
   .back:hover{color:var(--ink)}
 
-  /* 결과 */
+  /* 결과 머리 */
+  .adline{font-size:12px;line-height:1.6;color:var(--ink-3);margin:0 0 18px;padding:9px 11px;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:9px;word-break:keep-all}
   .res-head{margin-bottom:16px}
   .res-head .kicker{display:inline-block;font-size:11px;font-weight:700;color:var(--green);
     background:var(--green-soft);border-radius:7px;padding:4px 9px;letter-spacing:.08em;margin-bottom:10px}
   .res-head h1{font-size:clamp(23px,6.6vw,30px);margin-bottom:10px;line-height:1.4}
-  .res-head p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.65;word-break:keep-all}
+  .res-head p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.68;word-break:keep-all}
 
-  .rx{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:22px 18px 18px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
-  .rx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
-  .rx-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
-  .rx-h .t{font-size:16.5px;font-weight:700;letter-spacing:-0.02em}
-  .rx-h .n{font-size:11px;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
-  .rx-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px}
-  .rx-tags span{font-size:11.5px;color:var(--ink-2);background:var(--paper-2);border-radius:6px;padding:3px 8px;white-space:nowrap}
-  .big{display:block;font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-0.04em;
-    line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:5px;word-break:keep-all}
-  .big em{font-style:normal;font-weight:700;color:var(--ink-2);letter-spacing:-0.01em;margin-left:3px}
-  .big-cap{margin:0 0 16px;font-size:12.5px;color:var(--ink-3);line-height:1.55}
+  /* 합계 카드 */
+  .sum{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 18px 10px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+  .sum::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--green),var(--green-2))}
+  .sum-h{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;margin:0 0 4px}
+  .range{display:block;font-size:clamp(31px,9vw,40px);font-weight:800;letter-spacing:-.045em;
+    line-height:1.15;font-variant-numeric:tabular-nums;margin-bottom:2px}
+  .range i{font-style:normal;font-weight:600;color:var(--ink-3);font-size:.58em;padding:0 .12em;vertical-align:.06em}
+  .range em{font-style:normal;font-weight:700;color:var(--ink-2);font-size:.52em;margin-left:2px;letter-spacing:-.01em}
+  .sum-cap{margin:8px 0 14px;font-size:12.3px;color:var(--ink-3);line-height:1.6}
+  .sum-rows{border-top:1px dashed var(--line-2);padding-top:2px}
+  .sum-row{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .sum-row:last-child{border-bottom:0}
+  .sum-row b{flex:none;width:40px;font-weight:750;font-size:13.5px}
+  .sum-row .v{font-weight:750;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sum-row .n{margin-left:auto;font-size:11.3px;color:var(--ink-3);text-align:right;line-height:1.4;max-width:46%}
 
-  .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:stretch;margin-bottom:14px}
-  .cmp .box{background:var(--paper-2);border-radius:11px;padding:10px 11px;min-width:0}
-  .cmp .box.after{background:var(--green-soft)}
-  .cmp .who{font-size:11px;color:var(--ink-3);display:block;margin-bottom:2px;line-height:1.4}
-  .cmp .box.after .who{color:var(--green)}
-  .cmp .val{font-size:13.5px;font-weight:700;line-height:1.4;word-break:keep-all;letter-spacing:-0.01em}
-  .cmp .arrow{display:grid;place-items:center;color:var(--ink-3);font-size:14px}
+  /* 계약 카드 */
+  .con{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow-soft);margin-bottom:14px;overflow:hidden}
+  .con-h{display:flex;align-items:center;gap:8px;padding:12px 15px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .con-h .no{flex:none;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--green);
+    background:var(--card);border:1px solid var(--line-2);border-radius:6px;padding:3px 6px}
+  .con-h .t{font-size:14.5px;font-weight:750;letter-spacing:-.02em}
+  .con-h .st{margin-left:auto;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .con-h .st.now{color:var(--amber)}
+  .con-b{padding:15px 15px 16px}
+  .amt{display:block;font-size:clamp(25px,7.2vw,31px);font-weight:800;letter-spacing:-.04em;
+    line-height:1.2;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .amt em{font-style:normal;font-size:.55em;font-weight:700;color:var(--ink-2);margin-left:2px;letter-spacing:-.01em}
+  .amt em.plus{color:var(--green)}
+  .amt-lab{margin:0 0 1px;font-size:11.8px;font-weight:750;color:var(--green);letter-spacing:.02em}
+  .amt-cap{margin:6px 0 0;font-size:12.3px;color:var(--ink-3);line-height:1.6}
+  .hl{background:linear-gradient(transparent 56%,var(--hl) 56%);font-weight:700;padding:0 1px}
 
-  .notes{border-top:1px dashed var(--line-2);padding-top:13px;margin-bottom:14px}
-  .notes .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13.5px;line-height:1.5}
+  .notes{border-top:1px dashed var(--line-2);padding-top:11px;margin-top:13px}
+  .notes .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13.2px;line-height:1.5}
   .notes .row .k{color:var(--ink-2)}
   .notes .row .v{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .notes .row .v.mut{font-weight:500;color:var(--ink-3);font-size:12.5px;white-space:normal;text-align:right}
+  .notes .row .v.mut{font-weight:500;color:var(--ink-3);font-size:12.3px;white-space:normal;text-align:right}
+  .notes .row .v.zero{color:var(--green)}
 
-  .tips{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .tips li{position:relative;padding-left:19px;font-size:13.8px;color:var(--ink-2);line-height:1.65;word-break:keep-all}
+  .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:stretch;margin:14px 0 0}
+  .cmp .box{background:var(--paper-2);border-radius:11px;padding:10px 11px;min-width:0}
+  .cmp .box.after{background:var(--green-soft)}
+  .cmp .who{font-size:10.8px;color:var(--ink-3);display:block;margin-bottom:2px;line-height:1.4}
+  .cmp .box.after .who{color:var(--green)}
+  .cmp .val{font-size:13.2px;font-weight:700;line-height:1.4;word-break:keep-all;letter-spacing:-.01em}
+  .cmp .arrow{display:grid;place-items:center;color:var(--ink-3);font-size:14px}
+
+  .verdict{margin:14px 0 0;padding:12px 13px;border-radius:12px;background:var(--green-soft);border-left:3px solid var(--green)}
+  .verdict b{display:block;font-size:13.3px;font-weight:750;margin-bottom:4px}
+  .verdict p{margin:0;font-size:13px;line-height:1.65;color:var(--ink-2)}
+
+  .warnbox{margin-top:13px;background:var(--amber-soft);border-radius:11px;padding:11px 13px}
+  .warnbox b{font-size:12.3px;font-weight:750;color:var(--amber);display:block;margin-bottom:5px}
+  .warnbox ul{margin:0;padding-left:15px;font-size:12.7px;line-height:1.62;color:var(--ink-2)}
+  .warnbox li+li{margin-top:3px}
+
+  .tips{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+  .tips li{position:relative;padding-left:18px;font-size:13.4px;color:var(--ink-2);line-height:1.66;word-break:keep-all}
   .tips li::before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--green-2)}
-  .fine{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:10px 0 0;word-break:keep-all}
+  .fine{font-size:11.3px;color:var(--ink-3);line-height:1.6;margin:10px 0 0;word-break:keep-all}
 
   /* 준비 순서 */
-  .plan{margin:24px 0 0}
-  .plan-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:15.5px;font-weight:700;letter-spacing:-0.02em}
-  .plan-h svg{width:17px;height:17px;flex:none}
+  .plan{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 15px;box-shadow:var(--shadow-soft)}
+  .plan-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:15px;font-weight:750;letter-spacing:-.02em}
+  .plan-h svg{width:17px;height:17px;flex:none;color:var(--green)}
   .plan ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
-  .plan li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.8px;line-height:1.6;color:var(--ink-2)}
+  .plan li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.4px;line-height:1.6;color:var(--ink-2)}
   .plan li:last-child{border-bottom:0}
-  .plan li b{display:block;color:var(--ink);font-weight:650;font-size:13.8px}
-  .plan .d{flex:none;width:38px;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.02em;padding-top:2px}
+  .plan li b{display:block;color:var(--ink);font-weight:650;font-size:13.6px}
+  .plan .d{flex:none;width:38px;font-size:11.3px;font-weight:750;color:var(--green);letter-spacing:.02em;padding-top:2px}
 
   /* 제휴 */
   .solve{margin-top:26px}
-  .adline{font-size:12.5px;line-height:1.65;color:var(--ink-2);background:var(--amber-soft);
-    border-left:3px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 14px;word-break:keep-all}
-  .solve-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:-0.02em}
-  .solve-h svg{width:18px;height:18px;flex:none}
-  .solve-sub{margin:1px 0 12px;font-size:13px;color:var(--ink-3);line-height:1.55}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 16px;
+  .solve-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16.5px;font-weight:750;letter-spacing:-.02em}
+  .solve-h svg{width:18px;height:18px;flex:none;color:var(--green)}
+  .solve-sub{margin:1px 0 12px;font-size:12.8px;color:var(--ink-3);line-height:1.55}
+  .sub-h{font-size:13.2px;font-weight:750;margin:18px 0 8px;display:flex;align-items:center;gap:7px}
+  .sub-h .no{flex:none;font-size:10px;font-weight:800;color:var(--green);background:var(--green-soft);
+    border-radius:5px;padding:2px 6px;letter-spacing:.03em}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;
     margin-bottom:10px;box-shadow:var(--shadow-soft)}
   .item.main{border-color:var(--line-2);box-shadow:var(--shadow)}
   .item-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
-  .rank{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.02em;border-radius:6px;padding:3px 7px;white-space:nowrap}
+  .rank{flex:none;font-size:10.3px;font-weight:700;letter-spacing:.02em;border-radius:6px;padding:3px 7px;white-space:nowrap}
   .item.main .rank{background:var(--green);color:#F2FBF7}
   .item:not(.main) .rank{background:var(--paper-2);color:var(--ink-2)}
-  .item .nm{font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-0.02em;word-break:keep-all;flex:1;min-width:0}
-  .item .why{font-size:13.3px;color:var(--ink-2);line-height:1.62;margin:0 0 10px;word-break:keep-all}
+  .item .nm{font-size:14.8px;font-weight:750;line-height:1.45;letter-spacing:-.02em;word-break:keep-all;flex:1;min-width:0}
+  .item .why{font-size:13px;color:var(--ink-2);line-height:1.62;margin:0 0 10px;word-break:keep-all}
   .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
-  .chip{font-size:11px;color:var(--ink-2);background:var(--paper-2);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .chip{font-size:10.8px;color:var(--ink-2);background:var(--paper-2);border-radius:999px;padding:3px 8px;white-space:nowrap}
   .cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;
-    border-radius:11px;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-0.015em;
-    background:var(--green);color:#F3FCF8;border:1px solid transparent}
-  .item:not(.main) .cta{background:transparent;color:var(--ink);border-color:var(--line-2);font-weight:600;font-size:14px;min-height:46px}
-  .cta svg{width:14px;height:14px}
-  .link-note{font-size:11.5px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
+    border-radius:11px;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.015em;
+    background:var(--green);color:#F3FCF8;border:1px solid transparent;cursor:pointer}
+  .item:not(.main) .cta{background:transparent;color:var(--ink);border-color:var(--line-2);font-weight:650;font-size:14px;min-height:46px}
+  .cta svg{width:14px;height:14px;flex:none}
+  .cta .chev{transition:transform .2s ease}
+  .cta[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .link-note{font-size:11.3px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
+
+  .panel{margin-top:11px;border-top:1px dashed var(--line-2);padding-top:13px}
+  .panel[hidden]{display:none}
+  .panel ol{margin:0;padding-left:17px;display:grid;gap:9px;font-size:13.1px;line-height:1.65;color:var(--ink-2)}
+  .panel li b{color:var(--ink);font-weight:700}
+  .panel .tel{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:12.3px;
+    color:var(--ink-2);line-height:1.75}
+  .panel .tel b{color:var(--ink);font-weight:700}
+  .panel .src{margin:9px 0 0;font-size:11.3px;color:var(--ink-3);line-height:1.6}
 
   /* 마무리 */
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
@@ -192,8 +241,8 @@
   .btn svg{width:15px;height:15px}
   .btn:active{transform:scale(.985)}
   .sharebox{margin-top:10px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:11px;padding:11px}
-  .sharebox p{margin:0 0 7px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
-  .sharebox textarea{width:100%;min-height:158px;resize:vertical;border:1px solid var(--line);border-radius:7px;
+  .sharebox p{margin:0 0 7px;font-size:11.3px;color:var(--ink-3);line-height:1.5}
+  .sharebox textarea{width:100%;min-height:186px;resize:vertical;border:1px solid var(--line);border-radius:7px;
     background:var(--card);color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.6;padding:9px}
 
   .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
@@ -219,7 +268,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v9"/></svg>
       <span>홀리템 모먼츠 · 이사 준비 진단</span>
     </div>
-    <span class="tag">12월 · 이사</span>
+    <span class="tag">이사 · 렌탈 · 인터넷</span>
   </header>
   <div id="app" aria-live="polite"></div>
 </div>
@@ -230,18 +279,34 @@
   "use strict";
 
   /* ────────────────────────────────────────────────────────────
-     근거
-     · 평균·최저·최고: 자리톡 공개 집계 (포장이사 실 견적 4,228건,
-       입주청소 실 견적 5,594건, 2026년 조회 기준 값)
-     · 날짜 할증 20~30%, 사다리차 층별 12~31만원, 에어컨 이전설치
-       16~34만원: 업체·플랫폼 공개 요금표 교차 확인
-     · 피해 통계: 한국소비자원 (2020~2026.1 이사업체 피해구제)
-     수치는 참고값이며 확정 견적이 아닙니다.
+     제휴 링크 설정 · 여기만 고치면 1분 안에 교체됩니다
+     · url 에 주소를 넣고 on 을 true 로 바꾸면 상담 버튼이 링크로 바뀝니다.
+     · url 이 비어 있으면 깨진 링크 대신 확인 체크리스트가 열립니다.
      ──────────────────────────────────────────────────────────── */
-
-  var CPA_MOVE = "https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H";
-  var CPA_SOOMGO = "https://app.ac/W3CQywJ03";
+  var PARTNERS = {
+    move:  {on:true,  url:"https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H"},
+    clean: {on:true,  url:"https://app.ac/W3CQywJ03"},
+    rental:{on:false, url:"", name:""},
+    net:   {on:false, url:"", name:""}
+  };
   var SHARE_URL = "https://holyyomi.github.io/living-check/";
+  var HA_CHECK = "http://www.xn--o39a150b12ef3p.org/Service.aspx";
+
+  /* ────────────────────────────────────────────────────────────
+     근거
+     · 이사 견적 평균·최저·최고: 자리톡 공개 집계 (포장이사 실 견적 4,228건,
+       입주청소 5,594건, 2026년 조회). 날짜 할증 20~30%, 사다리차
+       한쪽 12~31만원, 에어컨 이전설치 16~34만원은 업체·플랫폼 공개 요금표 교차 확인.
+     · 렌탈: 소비자분쟁해결기준(공정위 고시 제2025-14호, 2025.12.18 시행)
+       장기 물품대여서비스업 — 의무사용기간 1년 초과면 잔여월 임대료의 10%,
+       1년 이하면 30%와 임대료 총합 10% 중 적은 금액.
+       잔여월 임대료 = 월 임대료 × (의무사용일수 − 실제사용일수) ÷ 30
+       이전설치비: SK매직 2.8~5.6만(2026.1 공식), 코웨이 약 6만, LG전자 약 7.8만.
+     · 인터넷: 3사 약관 할인반환금 = 누적 할인액 × (1 − 감면율).
+       KT 2023.9.8 이후 180일, SK브로드밴드 2023.9.27·LG유플러스 2023.11.1 이후 240일 기준.
+       출동비(이전설치) KT 36,000원 / SK·LG 36,300원, 주말·야간 45,000원·45,375원.
+     · 수치는 참고값이며 확정 청구액이 아닙니다.
+     ──────────────────────────────────────────────────────────── */
 
   var SIZE = {
     s1:{lb:"원룸·오피스텔", sm:"10평 이하 · 1톤 한 대", nm:"원룸", tone:"1톤",
@@ -257,41 +322,26 @@
   };
 
   var WHEN = {
-    wd:{lb:"평일", short:"평일", sm:"월~목 · 가장 낮은 구간", f:1.00,
-      tip:"평일 이사는 같은 집 기준 20~30% 낮습니다. 연차 하루가 견적 차이보다 남는 경우가 많습니다."},
-    we:{lb:"주말", short:"주말", sm:"토·일 · 20~30% 할증", f:1.15,
-      tip:"주말 할증은 20~30%입니다. 토요일 오전이 가장 몰리니 금요일 오후나 월요일 오전도 같이 알아보세요."},
-    holy:{lb:"손 없는 날·월말", short:"손없는 날", sm:"가장 비싼 구간", f:1.25,
-      tip:"손 없는 날과 월말은 가장 비싼 구간입니다. 하루만 옮겨도 20~30%가 빠집니다."},
-    tbd:{lb:"아직 안 정함", short:"날짜 미정", sm:"지금이 조정할 때", f:1.00,
-      tip:"날짜를 아직 안 정했다면 지금이 가장 유리합니다. 평일을 먼저 잡고 그 날짜로 업체를 비교하세요."}
+    wd:{lb:"평일", short:"평일", sm:"월~목 · 가장 낮은 구간", f:1.00},
+    we:{lb:"주말", short:"주말", sm:"토·일 · 20~30% 할증", f:1.15},
+    holy:{lb:"손 없는 날·월말", short:"손없는 날", sm:"가장 비싼 구간", f:1.25},
+    tbd:{lb:"아직 안 정함", short:"날짜 미정", sm:"지금이 조정할 때", f:1.00}
   };
 
-  var WORRY = {
-    quote:{lb:"견적이 부풀려질까", sm:"업체마다 금액이 다르다",
-      tips:[
-        "같은 24평인데 실제 견적은 10만~300만원까지 벌어졌습니다(자리톡 2026 집계). 한 곳만 부르면 그 금액이 그대로 기준이 됩니다.",
-        "방문 견적을 받고 최소 3곳을 비교하세요. 한국소비자원은 방문 견적 없는 소규모 이사 계약의 추가 비용 분쟁을 피해주의보로 냈습니다(2026-04-21).",
-        "전화로 들은 금액은 계약 금액이 아닙니다. 견적서에 차량 톤수·작업 인원·사다리차 포함 여부를 적어 달라고 하세요."
-      ]},
-    extra:{lb:"당일 추가요금", sm:"사다리차·수고비",
-      tips:[
-        "당일 붙는 돈은 대부분 사다리차(한쪽 12만~31만원)와 수고비입니다. 견적서에 ‘추가 비용 없음’을 문장으로 넣어 두세요.",
-        "에어컨 이전설치는 벽걸이 16만·스탠드 20만·2in1 34만원 안팎으로 따로 붙습니다. 여름엔 예약이 밀리니 2~3주 전에 잡으세요.",
-        "버릴 가구와 폐가전을 방문 견적 때 미리 말하면 차량 톤수가 줄어 10만~20만원이 빠집니다."
-      ]},
-    clean:{lb:"입주청소", sm:"이사 전 빈집 청소",
-      tips:[
-        "입주청소는 이사 비용에 포함되지 않습니다. 20~24평 평균 28만 7천원, 30~34평 40만 3천원입니다(실 견적 5,594건).",
-        "2026년 기준선은 평당 1만 2천~1만 5천원입니다. 24평이면 29만~36만원 — 이보다 크게 높으면 항목부터 확인하세요.",
-        "베란다 비확장, 곰팡이 제거, 창문 스티커는 대부분 별도입니다. 견적서에 포함인지 표시해 달라고 하세요."
-      ]},
-    damage:{lb:"파손·보상", sm:"어디까지 물어주나",
-      tips:[
-        "한국소비자원에 최근 6년간 이사업체 피해구제가 4,156건 접수됐고, 그중 파손·A/S 같은 품질 불만이 1,514건입니다.",
-        "계약서에 파손 보상 기준과 보험 가입 여부를 적어 두세요. 구두 계약은 나중에 증거가 되지 않습니다.",
-        "비싼 가전과 TV는 이사 전에 사진으로 남겨 두세요. 파손 시점을 두고 다투는 분쟁이 가장 많습니다."
-      ]}
+  var RENTAL = {
+    none:  {lb:"없어요", sm:"안 쓰거나 이사 후 새로 들일 예정", short:"없음"},
+    inside:{lb:"있어요 · 의무기간 남음", sm:"3년·5년 약정 중, 해지하면 위약금", short:"의무기간 남음"},
+    after: {lb:"있어요 · 의무기간은 지남", sm:"위약금은 없지만 철거비·반환금", short:"의무기간 지남"},
+    done:  {lb:"있어요 · 계약기간도 끝남", sm:"남은 건 반납·회수뿐", short:"계약 종료"},
+    idk:   {lb:"잘 모르겠어요", sm:"계약서 두 날짜부터 확인", short:"확인 필요"}
+  };
+
+  var NET = {
+    free:  {lb:"약정이 끝났어요", sm:"3개월 안에 만료도 포함", short:"약정 만료"},
+    over1: {lb:"1년 넘게 남았어요", sm:"할인반환금이 가장 큰 구간", short:"1년 이상 남음"},
+    under1:{lb:"1년 안쪽으로 남았어요", sm:"만료까지 기다리면 0원", short:"1년 이내 만료"},
+    fresh: {lb:"새로 가입할 거예요", sm:"이사 후 신규 설치", short:"신규 가입"},
+    idk:   {lb:"잘 모르겠어요", sm:"청구서·약정일 확인 필요", short:"확인 필요"}
   };
 
   var IC = {
@@ -299,8 +349,14 @@
     we:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/><path d="M9 13.5l2 2 4-4"/></svg>',
     holy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M12 2.2v1.4M21.8 12h-1.4M12 21.8v-1.4M2.2 12h1.4"/></svg>',
     tbd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg>',
+    water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 3.9 5.4 6.7 5.4 9.3a5.4 5.4 0 0 1-10.8 0c0-2.6 2-5.4 5.4-9.3z"/></svg>',
+    wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 9.3a13 13 0 0 1 17.6 0"/><path d="M6.3 12.6a8.4 8.4 0 0 1 11.4 0"/><path d="M9.3 15.9a4 4 0 0 1 5.4 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    none:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/></svg>',
+    ask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.8v.4"/><path d="M12 17h.01"/></svg>',
     box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v9"/></svg>',
     truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></svg>',
+    chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
     again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v4h4"/></svg>',
     out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
@@ -308,7 +364,7 @@
 
   var app = document.getElementById('app');
   var toast = document.getElementById('toast');
-  var state = {step:1, s:null, w:null, c:null};
+  var state = {step:1, s:null, w:null, r:null, n:null};
   var last = null;
 
   function esc(s){return String(s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -320,21 +376,170 @@
     return manEok + "만 " + cheon + "천";
   }
   function manWon(won){ return man(won) + "원"; }
+  function man1(won){ return Math.round(won/10000) + "만"; }
+  function rng(lo, hi){
+    if(lo === hi) return man1(lo) + "<em>원</em>";
+    return man1(lo) + "<em>~</em>" + man1(hi) + "<em>원</em>";
+  }
+
+  /* ── 렌탈 계산 ───────────────────────────────────────────────
+     기준 가정: 월 렌탈료 3만원, 36개월 약정, 의무사용기간 잔여 24개월,
+     철거비 3만원, 등록비 10만원 면제(36개월 분할 환수).
+     소비자분쟁해결기준의 '기준선'이며 실제 청구는 업체 약관을 따릅니다. */
+  var RP = {monthly:30000, remain:24, term:36, remove:30000, reg:100000};
+
+  function rentalCalc(){
+    var remainRent = RP.monthly * RP.remain;
+    var pen = Math.round(remainRent * 0.10);
+    var regBack = Math.round(RP.reg * RP.remain / RP.term);
+    var cancel = pen + RP.remove + regBack;
+    switch(state.r){
+      case "inside":
+        return {lo:pen+RP.remove, hi:cancel, head:cancel, plus:false,
+          short:"해지 위약금",
+          cap:"지금 해지하면 붙는 기준선입니다. 위약금 " + manWon(pen) + " + 철거비 " + manWon(RP.remove) + " + 등록비 환수 " + manWon(regBack) + ". 이전설치로 옮기면 이 돈이 붙지 않습니다.",
+          rows:[
+            ["해지 위약금 (잔여 렌탈료의 10%)", manWon(pen)],
+            ["철거비", manWon(RP.remove)],
+            ["등록비 면제 환수분", manWon(regBack)],
+            ["이전설치비 (옮기는 쪽)", "2만 8천~7만 8천원"]
+          ],
+          verdictTitle:"옮기는 게 8만원 이상 쌉니다",
+          verdict:"이사 2주 전에 렌탈사에 전화해 이전설치를 예약하면 위약금이 붙지 않습니다. 다만 제품 운송은 해 주지 않는 회사가 많으니, 이삿짐센터에 정수기·비데도 함께 옮겨 달라고 미리 말해 두세요."};
+      case "after":
+        return {lo:RP.remove, hi:100000, head:100000, plus:false,
+          short:"철거·반환금",
+          cap:"위약금은 0원입니다. 다만 의무기간이 지나도 계약기간이 남아 있으면 철거비와 할인 반환금이 따로 청구됩니다.",
+          rows:[
+            ["해지 위약금", "0원"],
+            ["철거·회수비", "3만원~"],
+            ["할인 반환금·등록비 환수", "금액 확인 필요"],
+            ["이전설치비 (옮기는 쪽)", "2만 8천~7만 8천원"]
+          ],
+          verdictTitle:"전화할 때 '총 얼마인지'부터 물으세요",
+          verdict:"소비자원에 접수된 정수기 해지비용 피해 83건 중 64건(77%)이 의무사용기간이 끝난 뒤 해지한 경우였습니다. 위약금이 없다는 말만 듣고 끊으면 회수비·반환금 청구서를 따로 받습니다."};
+      case "done":
+        return {lo:30000, hi:60000, head:60000, plus:false,
+          short:"반납 비용",
+          cap:"위약금도 반환금도 없습니다. 남은 건 회수뿐이고, 미설치 상태로 반납하면 회수비가 붙은 사례(6만원)가 있습니다.",
+          rows:[
+            ["해지 위약금", "0원"],
+            ["회수·철거비", "3만~6만원"],
+            ["새로 들일 때", "설치비·등록비 면제 조건 확인"]
+          ],
+          verdictTitle:"반납 예약을 이사 날과 따로 잡으세요",
+          verdict:"분리와 재설치를 같은 날 하기 어려워, 이사 전날 분리해 직접 옮기는 방식이 흔합니다. 새로 들일 거라면 이사 시즌 설치비 면제 조건을 먼저 확인하세요."};
+      case "none":
+        return {lo:0, hi:0, head:0, plus:true,
+          short:"해당 없음",
+          cap:"지금 내는 렌탈이 없으면 위약금도 없습니다. 이사 후 새로 들일 때 설치비·등록비 면제 조건만 챙기면 됩니다.",
+          rows:[
+            ["해지 위약금", "0원"],
+            ["이사 후 신규 계약", "설치비·등록비 면제 확인"]
+          ],
+          verdictTitle:"새 계약은 이사 후에 하세요",
+          verdict:"이사 전에 계약하면 이전설치비를 한 번 더 냅니다. 새 주소가 확정된 뒤 설치 일정을 잡으면 그 돈이 빠집니다."};
+      default:
+        return {lo:30000, hi:cancel, head:cancel, plus:false,
+          short:"확인 필요",
+          cap:"계약서에 의무사용기간과 렌탈기간이 따로 적혀 있습니다. 두 날짜 중 어느 쪽이 남았는지에 따라 금액이 0원과 17만원으로 갈립니다.",
+          rows:[
+            ["의무기간이 남았다면", manWon(cancel) + " 안팎"],
+            ["의무기간이 지났다면", "3만~10만원"],
+            ["확인할 곳", "계약서 두 날짜 · 고객센터"]
+          ],
+          verdictTitle:"계약서에서 날짜 두 개만 찾으세요",
+          verdict:"의무사용기간(위약금이 붙는 구간)과 렌탈기간(계약 전체)은 다릅니다. 60개월 계약인데 의무기간은 36개월인 경우가 흔합니다."};
+    }
+  }
+
+  /* ── 인터넷 계산 ─────────────────────────────────────────────
+     3년 약정·500메가 기준 할인반환금 공개 예시값.
+     KT 12.7~14.3만 / SK브로드밴드 17~19.1만 / LG유플러스 23.8~26.7만 (2026.11 요금표). */
+  function netCalc(){
+    var move = 36000, moveWe = 45000;
+    switch(state.n){
+      case "over1":
+        return {lo:80000, hi:270000, head:270000, gain:false, short:"할인반환금",
+          cap:"지금 해지하면 붙는 금액입니다. 3년 약정 500메가 기준으로 18개월 무렵이 가장 크고(KT 약 14만·SK 약 19만·LG 약 27만), 36개월을 채우면 0원이 됩니다.",
+          rows:[
+            ["지금 해지하면 (할인반환금)", "8만~27만원"],
+            ["이전설치 출동비", "3만 6천원"],
+            ["주말·야간 이전설치", "4만 5천원"],
+            ["이전설치하면 사은품", "0원"]
+          ],
+          verdictTitle:"약정이 남았다면 이전설치가 이깁니다",
+          verdict:"출동비 3만 6천원 한 번으로 약정이 그대로 넘어갑니다. 해지하고 새로 가입하면 사은품 9만~23만원을 받아도 그 사이 할인반환금과 사은품 반환 조건을 함께 따져야 합니다."};
+      case "under1":
+        return {lo:80000, hi:150000, head:150000, gain:false, short:"만료 임박",
+          cap:"지금 해지하면 붙지만, 만료일까지 기다리면 0원입니다. 30개월을 넘기면 금액이 빠르게 줄어듭니다.",
+          rows:[
+            ["지금 해지하면", "8만~15만원"],
+            ["만료 후 해지", "0원"],
+            ["만료까지 남은 기간", "청구서·앱에서 확인"],
+            ["이전설치 출동비", "3만 6천원"]
+          ],
+          verdictTitle:"3개월 안이면 기다리는 쪽이 낫습니다",
+          verdict:"만료 30일 전에 통지가 오면 해지와 재약정을 같이 견줘 보세요. 만료 뒤 자동연장된 기간에 해지하면 할인반환금이 없습니다."};
+      case "free":
+        return {lo:0, hi:0, head:230000, gain:true, short:"해지 0원",
+          cap:"약정이 끝났으면 해지에 돈이 붙지 않습니다. 이전설치만 하면 사은품은 0원이니, 신규 가입 사은품과 재약정 조건을 견줘 보세요.",
+          rows:[
+            ["해지 위약금", "0원"],
+            ["이전설치 출동비", "3만 6천원"],
+            ["신규 가입 사은품", "9만~23만원"],
+            ["인터넷+TV 사은품", "25만~52만원"]
+          ],
+          verdictTitle:"지금이 갈아탈 때입니다",
+          verdict:"사은품은 계약서에 지급내용·가액·위약금 조건 세 칸으로 남겨야 나중에 다툴 근거가 됩니다. 말로만 받으면 개통 1년 안에 해지할 때 반환 청구를 당합니다."};
+      case "fresh":
+        return {lo:0, hi:0, head:230000, gain:true, short:"사은품 기회",
+          cap:"새로 가입하면 설치비는 어느 통신사든 같은 출동비 체계입니다. 비교할 것은 사은품과 3년 총요금입니다.",
+          rows:[
+            ["설치 출동비", "3만 6천원"],
+            ["신규 가입 사은품", "9만~23만원"],
+            ["인터넷+TV 사은품", "25만~52만원"],
+            ["사은품 반환", "개통 1년 안 해지 시"]
+          ],
+          verdictTitle:"사은품은 '최대'가 아니라 '확정'으로 받으세요",
+          verdict:"공식몰 표시 금액은 조건을 다 채웠을 때의 상한입니다. 상담에서 부른 금액이 계약서에 안 적히면 받지 못한 것으로 보세요."};
+      default:
+        return {lo:80000, hi:270000, head:270000, gain:false, short:"확인 필요",
+          cap:"약정이 얼마나 남았는지에 따라 0원과 27만원으로 갈립니다. 통신사 앱에서 약정 만료일을 먼저 확인하세요.",
+          rows:[
+            ["1년 넘게 남았다면", "8만~27만원"],
+            ["만료됐다면", "0원"],
+            ["이전설치 출동비", "3만 6천원"],
+            ["확인할 곳", "통신사 앱 · 고객센터"]
+          ],
+          verdictTitle:"약정 만료일 하나만 확인하면 끝납니다",
+          verdict:"일시정지 기간은 이용기간에 들어가지 않아 만기가 그만큼 밀립니다. 정지 이력이 있으면 만료일을 한 번 더 확인하세요."};
+    }
+  }
+
+  /* ── 이사 계산 ─────────────────────────────────────────────── */
+  function moveCalc(){
+    var sz = SIZE[state.s], dt = WHEN[state.w];
+    var nowAvg = Math.round(sz.avg * dt.f / 10000) * 10000;
+    var dateSave = nowAvg - sz.avg;
+    return {sz:sz, dt:dt, nowAvg:nowAvg, wdAvg:sz.avg, dateSave:dateSave,
+      lo:120000 + dateSave, hi:310000 + dateSave};
+  }
 
   function progress(){
-    var n = state.step > 3 ? 3 : state.step;
-    var label = state.step > 3 ? "진단 완료" : "10초 진단";
+    var n = state.step > 4 ? 4 : state.step;
+    var label = state.step > 4 ? "진단 완료" : "10초 진단";
     return '<div class="progress">' +
-      [1,2,3].map(function(i){ return '<span class="seg'+(i<=n?' on':'')+'"><i></i></span>'; }).join('') +
+      [1,2,3,4].map(function(i){ return '<span class="seg'+(i<=n?' on':'')+'"><i></i></span>'; }).join('') +
       '<span class="step-no">'+label+'</span></div>';
   }
 
   function q1(){
     var keys = ["s1","s2","s3","s4","s5"];
     return '<section class="fadein">'+progress()+
-      '<p class="q-kicker">Q1 · 집 크기</p>'+
+      '<p class="q-kicker">Q1 · 집 크기와 짐</p>'+
       '<h1>이사할 집은<br>어느 정도인가요?</h1>'+
-      '<p class="q-sub">짐의 양은 평수보다 가전·가구가 결정합니다. 가장 가까운 칸 하나만 고르세요.</p>'+
+      '<p class="q-sub">짐의 양은 평수보다 가전·가구가 결정합니다.<br>가장 가까운 칸 하나만 고르세요.</p>'+
       '<div class="opts">'+keys.map(function(k){
         var o = SIZE[k];
         return '<button class="opt" type="button" data-s="'+k+'" aria-pressed="'+(state.s===k)+'">'+
@@ -348,7 +553,7 @@
     return '<section class="fadein">'+progress()+
       '<p class="q-kicker">Q2 · 이사 날짜</p>'+
       '<h1>날짜는<br>어디에 잡혀 있나요?</h1>'+
-      '<p class="q-sub">같은 집, 같은 짐도 날짜에 따라 20~30%가 달라집니다.</p>'+
+      '<p class="q-sub">같은 집, 같은 짐도 날짜에 따라 20~30%가 달라집니다.<br>하루만 옮겨도 수십만 원 차이가 납니다.</p>'+
       '<div class="opts row">'+Object.keys(WHEN).map(function(k){
         var o = WHEN[k];
         return '<button class="opt" type="button" data-w="'+k+'" aria-pressed="'+(state.w===k)+'">'+
@@ -361,130 +566,310 @@
 
   function q3(){
     return '<section class="fadein">'+progress()+
-      '<p class="q-kicker">Q3 · 마지막 한 가지</p>'+
-      '<h1>이사에서<br>가장 걱정되는 건?</h1>'+
-      '<p class="q-sub">걱정에 맞는 확인 항목만 골라서 정리해 드립니다.</p>'+
-      '<div class="opts">'+Object.keys(WORRY).map(function(k){
-        var o = WORRY[k];
-        return '<button class="opt" type="button" data-c="'+k+'" aria-pressed="'+(state.c===k)+'">'+
+      '<p class="q-kicker">Q3 · 정수기·가전 렌탈</p>'+
+      '<h1>쓰고 있는 렌탈이<br>있나요?</h1>'+
+      '<p class="q-sub">이사할 때 가장 많이 새는 돈입니다.<br>의무사용기간이 남았는지가 갈림길입니다.</p>'+
+      '<div class="opts">'+Object.keys(RENTAL).map(function(k){
+        var o = RENTAL[k];
+        return '<button class="opt" type="button" data-r="'+k+'" aria-pressed="'+(state.r===k)+'">'+
+          '<span class="ic">'+(k==="none"?IC.none:(k==="idk"?IC.ask:IC.water))+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
       }).join('')+'</div>'+
       '<button class="back" type="button" data-back="2">← 이전 질문</button></section>';
   }
 
-  function headText(sz){
-    if(state.w === "we" || state.w === "holy"){
-      var avg = Math.round(sz.avg * WHEN[state.w].f / 10000) * 10000;
-      return WHEN[state.w].short+" "+sz.nm+"<br>평균 <span class=\"nw\">"+man(avg)+"원</span>입니다";
-    }
-    return sz.nm+" 포장이사<br>평균 <span class=\"nw\">"+man(sz.avg)+"원</span>입니다";
+  function q4(){
+    return '<section class="fadein">'+progress()+
+      '<p class="q-kicker">Q4 · 마지막 하나, 인터넷</p>'+
+      '<h1>인터넷 약정은<br>어떻게 되어 있나요?</h1>'+
+      '<p class="q-sub">이사 1~2주 전에 결정하는 돈입니다.<br>이전설치와 해지 사이에서 갈립니다.</p>'+
+      '<div class="opts">'+Object.keys(NET).map(function(k){
+        var o = NET[k];
+        return '<button class="opt" type="button" data-n="'+k+'" aria-pressed="'+(state.n===k)+'">'+
+          '<span class="ic">'+(k==="idk"?IC.ask:IC.wifi)+'</span>'+
+          '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
+        '</button>';
+      }).join('')+'</div>'+
+      '<button class="back" type="button" data-back="3">← 이전 질문</button></section>';
   }
-  function subText(dt){
-    if(dt.f === 1 && state.w === "tbd") return "날짜를 아직 안 정했다면 지금 잡는 편이 좋습니다. 평일 오전이 가장 낮고, 주말로 밀리면 20~30%가 붙습니다.";
-    if(dt.f === 1) return "평일 기준입니다. 토요일로 옮기면 20~30%가 붙고, 그 차이면 입주청소를 넣고도 남습니다.";
-    return dt.lb+("은")+" 평일보다 20~30% 붙습니다. 하루만 옮겨도 그 차이다운 돈이 남습니다.";
+
+  function headText(mv){
+    return esc(mv.sz.nm)+" 이사, 세 계약에<br>걸린 돈이 있습니다";
+  }
+  function subText(mv){
+    if(state.w === "we" || state.w === "holy")
+      return "날짜를 평일로 옮기면 "+man1(mv.dateSave)+"원이 먼저 빠집니다. 그 위에 렌탈 해지와 인터넷 약정에서 같은 돈이 한 번 더 걸립니다.";
+    if(state.w === "tbd")
+      return "날짜를 아직 안 정했다면 지금이 가장 유리합니다. 평일 낮으로 잡고, 그 날짜에 맞춰 세 계약을 한 번에 정리하세요.";
+    return "평일로 잡은 건 잘한 선택입니다. 같은 날짜에 렌탈 해지와 인터넷 약정까지 같이 정리하면 옮기는 날 한 번에 끝납니다.";
   }
 
   function result(){
-    var sz = SIZE[state.s], dt = WHEN[state.w], wr = WORRY[state.c];
-    last = {s:state.s, w:state.w, c:state.c};
+    var mv = moveCalc(), rc = rentalCalc(), nc = netCalc();
+    last = {s:state.s, w:state.w, r:state.r, n:state.n};
 
-    var nowAvg = Math.round(sz.avg * dt.f / 10000) * 10000;
-    var wdAvg = sz.avg;
+    var totalLo = mv.lo + rc.lo + nc.lo;
+    var totalHi = mv.hi + rc.hi + nc.hi;
+
+    var moveRow = man1(mv.lo)+"~"+man1(mv.hi)+"원";
+    var rentRow = (rc.lo === 0 && rc.hi === 0) ? "0원" : man1(rc.lo)+"~"+man1(rc.hi)+"원";
+    var netRow  = (nc.lo === 0 && nc.hi === 0) ? "0원" : man1(nc.lo)+"~"+man1(nc.hi)+"원";
+
+    /* 카드 큰 숫자 */
+    var rentDisp = (state.r === "none")
+      ? "0<em>원</em>"
+      : (state.r === "inside" ? man1(rc.head)+"<em>원</em>" : rng(rc.lo, rc.hi));
+    var netGain = (state.n === "free" || state.n === "fresh");
+    var netDisp = netGain ? man1(nc.head)+"<em>원</em>" : rng(nc.lo, nc.hi);
+
+    /* 이사 카드 */
     var cmpFrom, cmpTo;
     if(state.w === "wd" || state.w === "tbd"){
-      cmpFrom = {who:"평일 오전", val:man(wdAvg)+"원"};
-      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(wdAvg*1.15/10000)*10000)+"원"};
+      cmpFrom = {who:"평일 낮", val:man(mv.wdAvg)+"원"};
+      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(mv.wdAvg*1.15/10000)*10000)+"원"};
     } else {
-      cmpFrom = {who:dt.lb+" 기준", val:man(nowAvg)+"원"};
-      cmpTo = {who:"평일로 옮기면", val:man(wdAvg)+"원"};
+      cmpFrom = {who:mv.dt.lb+" 기준", val:man(mv.nowAvg)+"원"};
+      cmpTo = {who:"평일로 옮기면", val:man(mv.wdAvg)+"원"};
     }
 
-    var tips = wr.tips.slice();
-    tips.push(dt.tip);
-
-    return '<section class="fadein">'+
-      '<div class="res-head">'+
-        '<span class="kicker">진단 완료</span>'+
-        '<h1>'+headText(sz)+'</h1>'+
-        '<p>'+esc(subText(dt))+'</p>'+
-      '</div>'+
-
-      '<div class="rx">'+
-        '<div class="rx-h"><span class="t">이사 견적</span><span class="n">2026년 · 실 견적</span></div>'+
-        '<div class="rx-tags"><span>'+esc(sz.lb)+'</span><span>'+esc(dt.lb)+'</span><span>포장이사</span></div>'+
-        '<span class="big">'+man(nowAvg)+'<em>원</em></span>'+
-        '<p class="big-cap">'+(dt.f > 1
-          ? esc(sz.lb)+" 포장이사 실 견적 평균 "+man(sz.avg)+"원에 "+esc(dt.lb)+" 할증(20~30%)을 반영한 값입니다."
-          : esc(sz.lb)+" 포장이사 실제 견적 평균입니다. 업체·거리·짐 양에 따라 더 낮거나 높게 나옵니다.")+'</p>'+
-
-        '<div class="cmp">'+
-          '<div class="box"><span class="who">'+esc(cmpFrom.who)+'</span><span class="val">'+esc(cmpFrom.val)+'</span></div>'+
-          '<div class="arrow">→</div>'+
-          '<div class="box after"><span class="who">'+esc(cmpTo.who)+'</span><span class="val">'+esc(cmpTo.val)+'</span></div>'+
+    var moveCard =
+      '<article class="con">'+
+        '<div class="con-h"><span class="no">계약 ①</span><span class="t">이사 견적</span><span class="st">'+esc(mv.dt.short)+'</span></div>'+
+        '<div class="con-b">'+
+          '<span class="amt">'+man(mv.nowAvg)+'<em>원</em></span>'+
+          '<p class="amt-cap">'+(mv.dt.f > 1
+            ? esc(mv.sz.lb)+" 포장이사 실 견적 평균 "+man(mv.sz.avg)+"원에 "+esc(mv.dt.lb)+" 할증(20~30%)을 반영했습니다."
+            : esc(mv.sz.lb)+" 포장이사 실제 견적 평균입니다. 업체·거리·짐 양에 따라 더 낮거나 높게 나옵니다.")+'</p>'+
+          '<div class="cmp">'+
+            '<div class="box"><span class="who">'+esc(cmpFrom.who)+'</span><span class="val">'+esc(cmpFrom.val)+'</span></div>'+
+            '<div class="arrow">→</div>'+
+            '<div class="box after"><span class="who">'+esc(cmpTo.who)+'</span><span class="val">'+esc(cmpTo.val)+'</span></div>'+
+          '</div>'+
+          '<div class="notes">'+
+            '<div class="row"><span class="k">실제 견적 최저~최고</span><span class="v">'+man(mv.sz.min)+'~'+man(mv.sz.max)+'원</span></div>'+
+            '<div class="row"><span class="k">사다리차 (한쪽 1회)</span><span class="v">12만~31만원</span></div>'+
+            '<div class="row"><span class="k">입주청소 (별도)</span><span class="v">평균 '+mv.sz.cleanLb+'원</span></div>'+
+            '<div class="row"><span class="k">에어컨 이전설치</span><span class="v">16만~34만원</span></div>'+
+          '</div>'+
+          '<div class="warnbox"><b>당일 아침, 이 셋은 그대로 하세요</b><ul>'+
+            '<li>짐 싣기 전에 가전·TV 상태를 사진으로 남깁니다. 파손 시점을 두고 다투는 분쟁이 가장 많습니다.</li>'+
+            '<li>잔금은 짐이 다 들어간 뒤에 줍니다. 계약서에 없던 요금은 그 자리에서 지불하지 않습니다.</li>'+
+            '<li>기사에게 업체 상호를 확인하고, 계약서 상호와 다르면 작업을 시작하기 전에 알립니다.</li>'+
+          '</ul></div>'+
+          '<div class="verdict"><b>계약 전에 허가와 보험을 조회하세요</b>'+
+            '<p>방문 견적 없이 전화·온라인으로만 계약하면 당일 추가요금에 그대로 노출됩니다. 소비자원에 접수된 이사 피해는 2022년 493건에서 2025년 961건으로 두 배가 됐고, 그중 47.7%가 파손·분실입니다. 업체 상호를 <a href="'+HA_CHECK+'" target="_blank" rel="noopener">허가이사종합정보</a>에서 조회하고, 견적서에 ‘추가 비용 없음’과 배상 기준을 문장으로 넣어 달라고 하세요.</p>'+
+          '</div>'+
         '</div>'+
+      '</article>';
 
-        '<div class="notes">'+
-          '<div class="row"><span class="k">실제 견적 최저~최고</span><span class="v">'+man(sz.min)+'~'+man(sz.max)+'원</span></div>'+
-          '<div class="row"><span class="k">사다리차 (한쪽 1회)</span><span class="v">12만~31만원</span></div>'+
-          '<div class="row"><span class="k">입주청소 (별도)</span><span class="v">평균 '+sz.cleanLb+'원</span></div>'+
-          '<div class="row"><span class="k">엘리베이터 이사면</span><span class="v mut">사다리차 비용은 빠집니다</span></div>'+
+    /* 렌탈 카드 */
+    var rentalCard =
+      '<article class="con">'+
+        '<div class="con-h"><span class="no">계약 ②</span><span class="t">정수기·가전 렌탈</span>'+
+          '<span class="st'+(rc.head>0?' now':'')+'">'+esc(RENTAL[state.r].short)+'</span></div>'+
+        '<div class="con-b">'+
+          '<span class="amt">'+rentDisp+'</span>'+
+          '<p class="amt-cap">'+esc(rc.cap)+'</p>'+
+          '<div class="notes">'+rc.rows.map(function(r){
+            var v = r[1];
+            return '<div class="row"><span class="k">'+esc(r[0])+'</span><span class="v'+(v==="0원"?' zero':'')+'">'+esc(v)+'</span></div>';
+          }).join('')+'</div>'+
+          '<div class="verdict"><b>'+esc(rc.verdictTitle)+'</b><p>'+esc(rc.verdict)+'</p></div>'+
+          '<p class="fine">위약금은 소비자분쟁해결기준 기준선입니다. 실제 청구액은 업체 약관을 따르고, 월 렌탈료 3만원·잔여 의무기간 24개월·철거비 3만원·등록비 10만원 면제를 가정했습니다.</p>'+
         '</div>'+
+      '</article>';
 
-        '<p class="fine">같은 평수에서도 견적이 이만큼 벌어집니다. 한 곳만 부르면 그 금액이 그대로 기준이 됩니다.</p>'+
-      '</div>'+
+    /* 인터넷 카드 */
+    var netCard =
+      '<article class="con">'+
+        '<div class="con-h"><span class="no">계약 ③</span><span class="t">인터넷 약정</span>'+
+          '<span class="st'+(nc.hi>0?' now':'')+'">'+esc(NET[state.n].short)+'</span></div>'+
+        '<div class="con-b">'+
+          (netGain ? '<p class="amt-lab">받을 수 있는 사은품</p>' : '')+
+          '<span class="amt">'+netDisp+'</span>'+
+          '<p class="amt-cap">'+esc(nc.cap)+'</p>'+
+          '<div class="notes">'+nc.rows.map(function(r){
+            var v = r[1];
+            return '<div class="row"><span class="k">'+esc(r[0])+'</span><span class="v'+(v==="0원"?' zero':'')+'">'+esc(v)+'</span></div>';
+          }).join('')+'</div>'+
+          '<div class="verdict"><b>'+esc(nc.verdictTitle)+'</b><p>'+esc(nc.verdict)+'</p></div>'+
+          '<p class="fine">할인반환금은 3년 약정·500메가 공개 예시값(2026년 11월 요금표)입니다. 가입 시기와 요금제에 따라 달라지므로 통신사 조회값이 기준입니다.</p>'+
+        '</div>'+
+      '</article>';
 
-      '<ul class="tips">'+tips.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+
+    var sumCard =
+      '<div class="sum">'+
+        '<p class="sum-h">세 계약을 확인하지 않고 그대로 진행하면</p>'+
+        '<span class="range">'+man1(totalLo)+'<i>~</i>'+man1(totalHi)+'<em>원</em></span>'+
+        '<p class="sum-cap">이사 견적·렌탈 해지·인터넷 약정에서 청구될 수 있는 금액을 더한 값입니다. 실제 청구액은 계약서와 업체 약관에 따라 다릅니다.</p>'+
+        '<div class="sum-rows">'+
+          '<div class="sum-row"><b>이사</b><span class="v">'+moveRow+'</span><span class="n">날짜 할증 + 사다리차</span></div>'+
+          '<div class="sum-row"><b>렌탈</b><span class="v">'+rentRow+'</span><span class="n">'+esc(RENTAL[state.r].short)+'</span></div>'+
+          '<div class="sum-row"><b>인터넷</b><span class="v">'+netRow+'</span><span class="n">'+esc(NET[state.n].short)+'</span></div>'+
+        '</div>'+
+      '</div>';
 
+    var plan =
       '<div class="plan">'+
         '<h2 class="plan-h">'+IC.box+' 이사 D-30, 이 순서로 하면 안 밀립니다</h2>'+
         '<ol>'+
           '<li><span class="d">D-30</span><span><b>날짜 확정</b>평일 낮으로 잡고, 관리사무소에 엘리베이터 사용 규정부터 확인</span></li>'+
           '<li><span class="d">D-20</span><span><b>방문 견적 3곳</b>같은 조건으로 받고, 사다리차·에어컨 포함 여부를 견적서에 적어 달라고 요청</span></li>'+
-          '<li><span class="d">D-14</span><span><b>에어컨·인터넷·정수기</b>이전설치 예약. 여름·월말은 2주 전이면 늦습니다</span></li>'+
+          '<li><span class="d">D-14</span><span><b>렌탈·인터넷</b>이전설치 예약. 정수기는 이사철에 2주 전이면 늦습니다</span></li>'+
           '<li><span class="d">D-7</span><span><b>버릴 것 확정</b>폐가전은 지자체 무상수거 신청, 가구는 방문 견적 때 미리 알리기</span></li>'+
           '<li><span class="d">D-1</span><span><b>사진 남기기</b>TV·가전·귀중품 상태를 찍어 두고, 계약서에 보상 기준 확인</span></li>'+
         '</ol>'+
-      '</div>'+
+      '</div>';
 
+    /* 제휴·상담 영역 */
+    var moveCta = PARTNERS.move.on
+      ? '<a class="cta" href="'+PARTNERS.move.url+'" target="_blank" rel="noopener sponsored">무료 방문견적 신청 '+IC.out+'</a>'
+      : '<button class="cta" type="button" data-panel="move">이사 상담 전 확인 5가지 '+IC.chev+'</button><div class="panel" id="p-move" hidden>'+movePanel()+'</div>';
+
+    var cleanCta = PARTNERS.clean.on
+      ? '<a class="cta" href="'+PARTNERS.clean.url+'" target="_blank" rel="noopener sponsored">숨고에서 견적 비교 '+IC.out+'</a>'
+      : '<button class="cta" type="button" data-panel="clean">청소 견적 확인 '+IC.chev+'</button><div class="panel" id="p-clean" hidden>'+cleanPanel()+'</div>';
+
+    var rentalItem = PARTNERS.rental.on
+      ? '<article class="item"><div class="item-top"><span class="rank">렌탈</span><span class="nm">'+(PARTNERS.rental.name||"렌탈 전환 상담")+'</span></div>'+
+          '<p class="why">이전설치·해지·전환 중 내 계약에 맞는 쪽을 상담으로 확정합니다.</p>'+
+          '<a class="cta" href="'+PARTNERS.rental.url+'" target="_blank" rel="noopener sponsored">렌탈 상담 신청 '+IC.out+'</a></article>'
+      : '<article class="item"><div class="item-top"><span class="rank">렌탈</span><span class="nm">정수기·가전 렌탈, 전화 전에 확인 5가지</span></div>'+
+          '<p class="why">해지인지 이전설치인지에 따라 17만원과 3만원으로 갈립니다. 상담에서 무엇을 물어야 하는지 먼저 정리했습니다.</p>'+
+          '<div class="chips"><span class="chip">의무사용기간</span><span class="chip">위약금 조회</span><span class="chip">이전설치비</span></div>'+
+          '<button class="cta" type="button" data-panel="rental">확인 체크리스트 5가지 '+IC.chev+'</button>'+
+          '<div class="panel" id="p-rental" hidden>'+rentalPanel()+'</div></article>';
+
+    var netItem = PARTNERS.net.on
+      ? '<article class="item"><div class="item-top"><span class="rank">인터넷</span><span class="nm">'+(PARTNERS.net.name||"인터넷 설치 상담")+'</span></div>'+
+          '<p class="why">이전설치와 신규 가입 중 유리한 쪽을 상담으로 확정합니다.</p>'+
+          '<a class="cta" href="'+PARTNERS.net.url+'" target="_blank" rel="noopener sponsored">인터넷 상담 신청 '+IC.out+'</a></article>'
+      : '<article class="item"><div class="item-top"><span class="rank">인터넷</span><span class="nm">인터넷, 이전설치인지 신규인지 판정하는 5가지</span></div>'+
+          '<p class="why">출동비 3만 6천원과 할인반환금 27만원 사이입니다. 상담 전에 내 약정부터 확인하세요.</p>'+
+          '<div class="chips"><span class="chip">약정 만료일</span><span class="chip">출동비</span><span class="chip">사은품 3칸</span></div>'+
+          '<button class="cta" type="button" data-panel="net">확인 체크리스트 5가지 '+IC.chev+'</button>'+
+          '<div class="panel" id="p-net" hidden>'+netPanel()+'</div></article>';
+
+    var solve =
       '<div class="solve">'+
-        '<p class="adline">이 링크를 통해 상담·견적 신청이 이루어질 경우 소정의 수수료를 제공받습니다.</p>'+
         '<h2 class="solve-h">'+IC.truck+' 견적은 한 곳보다 세 곳</h2>'+
         '<p class="solve-sub">조건만 넣으면 방문 견적을 받아 비교할 수 있습니다. 신청은 무료입니다.</p>'+
 
+        '<div class="sub-h"><span class="no">계약 ①</span>이사·청소</div>'+
         '<article class="item main">'+
           '<div class="item-top"><span class="rank">이사</span><span class="nm">다이사 · 무료 방문견적 신청</span></div>'+
           '<p class="why">가정·소형·사무실 이사 조건을 한 번에 넣고, 잘하는 포장이사 업체의 방문 견적을 받아 비교합니다. 이사 날짜는 90일 이내로 신청할 수 있습니다.</p>'+
           '<div class="chips"><span class="chip">무료 방문견적</span><span class="chip">가정·소형·사무실</span><span class="chip">90일 이내</span></div>'+
-          '<a class="cta" href="'+CPA_MOVE+'" target="_blank" rel="noopener sponsored">무료 방문견적 신청 '+IC.out+'</a>'+
+          moveCta+
         '</article>'+
-
         '<article class="item">'+
           '<div class="item-top"><span class="rank">청소·비교</span><span class="nm">숨고 · 이사·입주청소 견적 비교</span></div>'+
           '<p class="why">이사업체 외에 입주청소·이사청소 업체도 같은 방식으로 견적을 받아 볼 수 있습니다. 청소는 이사 비용에 포함되지 않으니 따로 잡아 두세요.</p>'+
           '<div class="chips"><span class="chip">입주청소</span><span class="chip">이사청소</span><span class="chip">업체 비교</span></div>'+
-          '<a class="cta" href="'+CPA_SOOMGO+'" target="_blank" rel="noopener sponsored">숨고에서 견적 비교 '+IC.out+'</a>'+
+          cleanCta+
           '<p class="link-note">앱이 설치돼 있으면 앱으로, 없으면 웹으로 열립니다.</p>'+
         '</article>'+
-      '</div>'+
 
+        '<div class="sub-h"><span class="no">계약 ②</span>렌탈 · <span class="no">③</span> 인터넷</div>'+
+        rentalItem+
+        netItem+
+      '</div>';
+
+    return '<section class="fadein">'+
+      '<p class="adline">이 페이지의 제휴 링크를 통해 상담·신청 시 일정액의 수수료를 제공받을 수 있습니다.</p>'+
+      '<div class="res-head">'+
+        '<span class="kicker">진단 완료</span>'+
+        '<h1>'+headText(mv)+'</h1>'+
+        '<p>'+esc(subText(mv))+'</p>'+
+      '</div>'+
+      sumCard+
+      moveCard+
+      rentalCard+
+      netCard+
+      plan+
+      solve+
       '<div class="acts">'+
         '<button class="btn primary" type="button" id="shareBtn">'+IC.share+' 결과 공유</button>'+
         '<button class="btn" type="button" id="againBtn">'+IC.again+' 다시 진단</button>'+
       '</div>'+
       '<div class="sharebox" id="shareBox" hidden><p>아래 내용을 길게 눌러 복사해 보내셔도 됩니다.</p><textarea id="shareText" readonly></textarea></div>'+
 
+      '<div class="solve">'+
+        '<article class="item">'+
+          '<div class="item-top"><span class="rank">기준</span><span class="nm">이 계산이 쓰는 숫자와 출처</span></div>'+
+          '<p class="why">평균·위약금·할인반환금이 어디서 나온 값인지 그대로 적었습니다. 큰 지출 전에 원문을 한 번 보세요.</p>'+
+          '<button class="cta" type="button" data-panel="src">계산 기준 보기 '+IC.chev+'</button>'+
+          '<div class="panel" id="p-src" hidden>'+srcPanel()+'</div>'+
+        '</article>'+
+      '</div>'+
+
       '<p class="foot"><b>홀리템 모먼츠 · 이사 준비 진단</b><br>'+
-      '이 진단은 공개된 견적 통계를 정리한 참고 자료이고, 견적을 보장하지 않습니다. 평균·최저·최고는 자리톡 공개 집계(포장이사 4,228건·입주청소 5,594건) 2026년 조회 값이며, 날짜 할증 20~30%와 사다리차 12만~31만원은 업체·플랫폼 공개 요금표를 교차 확인한 값입니다. 실제 금액은 지역·거리·짐 양·층수에 따라 달라집니다. 피해 통계는 한국소비자원(2020~2026.1 이사업체 피해구제 4,156건) 기준입니다.<br>'+
-      '이 페이지의 견적 신청 링크는 제휴 활동 링크이며, 신청이 이루어질 경우 수수료를 받습니다. 신청·상담은 무료이고 금액은 업체가 제시합니다.</p>'+
+      '이 진단은 공개된 통계와 약관을 정리한 참고 자료이고, 금액을 보장하지 않습니다. 이사 견적 평균은 자리톡 공개 집계(포장이사 4,228건·입주청소 5,594건, 2026년 조회)이며 날짜 할증 20~30%와 사다리차 12만~31만원은 업체·플랫폼 공개 요금표를 교차 확인한 값입니다. 렌탈 위약금은 소비자분쟁해결기준(공정위 고시 제2025-14호) 장기 물품대여서비스업 기준선이고, 인터넷 할인반환금은 통신 3사 약관 산식에 공개 요금 예시를 적용한 값입니다.<br>'+
+      '이 페이지의 상담·견적 링크는 제휴 활동 링크이며, 신청이 이루어질 경우 수수료를 받습니다. 신청·상담은 무료이고 금액은 업체가 제시합니다.</p>'+
     '</section>';
+  }
+
+  function movePanel(){
+    return '<ol>'+
+      '<li><b>업체 상호로 허가 조회</b>견적서·명함의 상호를 허가이사종합정보에서 검색하고 사업자등록번호까지 맞춥니다.</li>'+
+      '<li><b>배상 책임보험 가입 여부</b>가입 사실과 보험회사명을 계약서에 적어 달라고 하세요.</li>'+
+      '<li><b>추가 비용 없음 문장</b>사다리차·계단·엘리베이터·폐가전을 견적서에 항목으로 적고, 그 외 요금은 없다는 문장을 넣습니다.</li>'+
+      '<li><b>방문 견적 3곳</b>전화로 들은 금액은 계약 금액이 아닙니다.</li>'+
+      '<li><b>실제 작업 팀</b>계약 상호와 다른 팀이 오면 작업 전에 알리고, 계약서에 작업 주체를 적게 합니다.</li>'+
+    '</ol>';
+  }
+
+  function cleanPanel(){
+    return '<ol>'+
+      '<li><b>포함 항목</b>베란다 비확장, 곰팡이 제거, 창문 스티커는 대부분 별도입니다.</li>'+
+      '<li><b>평당 단가</b>24평 기준 29만~36만원이 2026년 기준선입니다.</li>'+
+      '<li><b>일정</b>이사 전날 빈집에서 하고, 이사 당일과 겹치지 않게 잡습니다.</li>'+
+    '</ol>';
+  }
+
+  function rentalPanel(){
+    return '<ol>'+
+      '<li><b>계약서에서 날짜 두 개</b>의무사용기간과 렌탈기간을 따로 찾습니다. 60개월 계약인데 의무기간은 36개월인 경우가 흔합니다.</li>'+
+      '<li><b>해지 위약금 조회를 요청</b>금액만 묻지 말고 산식과 함께 서면이나 문자로 받아 둡니다. 위약금·할인반환금·등록비 환수·철거비·미납금을 항목별로 나눠 달라고 하세요.</li>'+
+      '<li><b>등록비·설치비 면제 여부</b>면제받았으면 남은 기간만큼 환수됩니다. 현금으로 냈다면 환수 대상이 아닙니다.</li>'+
+      '<li><b>이전설치비 확인</b>SK매직 2만 8천~5만 6천원, 코웨이 약 6만원, LG전자 약 7만 8천원(운송 포함 시 11만원대)입니다. 제품 운송은 해 주지 않는 회사가 많아 이삿짐센터에 함께 옮겨 달라고 해야 합니다.</li>'+
+      '<li><b>미납금부터 정리</b>미납이 있으면 이전설치를 거부당할 수 있습니다. 이사 2주 전에 접수하세요.</li>'+
+    '</ol>'+
+    '<p class="tel"><b>렌탈사 고객센터</b><br>코웨이 1588-5200 · SK매직 1600-1661 · LG전자 1544-7777<br>청호나이스 1588-2290 · 쿠쿠 1588-8899 · 웰스 1588-4113</p>';
+  }
+
+  function netPanel(){
+    return '<ol>'+
+      '<li><b>내 약정 만료일</b>통신사 앱이나 고객센터에서 확인합니다. 일시정지 기간은 이용기간에 안 들어가 만기가 그만큼 밀립니다.</li>'+
+      '<li><b>이전설치 출동비</b>평일 인터넷 단독 KT 3만 6천원, SK브로드밴드·LG유플러스 3만 6천 3백원이고 주말·야간은 4만 5천원대입니다. 이전설치에는 사은품이 없습니다.</li>'+
+      '<li><b>둘 중 뭐가 이긴지 계산</b>신규 사은품 − 할인반환금 − 새 설치비가 이전설치 출동비보다 크면 신규가 낫습니다. 약정이 1년 넘게 남았다면 대개 이전설치가 이깁니다.</li>'+
+      '<li><b>사은품은 계약서 세 칸</b>지급내용·가액·위약금 부과조건과 산정기준을 적어 달라고 하세요. 안 적히면 나중에 다툴 근거가 없습니다.</li>'+
+      '<li><b>개통 1년 안 해지하면 사은품 반환</b>사은품을 받았다면 1년은 채우는 게 안전합니다.</li>'+
+    '</ol>'+
+    '<p class="tel"><b>통신 3사 할인반환금</b><br>약정 안에 해지하면 그동안 받은 요금 할인의 일부를 돌려냅니다. 3년 약정은 18개월 무렵 가장 크고 36개월에 0원이 됩니다. 약정이 끝난 뒤 자동연장된 기간에 해지하면 0원입니다.</p>';
+  }
+
+  function srcPanel(){
+    return '<ol>'+
+      '<li><b>이사 견적</b>자리톡 공개 집계 — 포장이사 실 견적 4,228건, 입주청소 5,594건(2026년 조회). 날짜 할증 20~30%, 사다리차 한쪽 12만~31만원, 에어컨 이전설치 16만~34만원은 업체·플랫폼 공개 요금표 교차 확인.</li>'+
+      '<li><b>이사 피해</b>한국소비자원 이사서비스 피해구제 2022년 493건 → 2025년 961건. 유형은 파손·분실 47.7%, 추가 비용 요구 24.9%.</li>'+
+      '<li><b>렌탈 위약금</b>소비자분쟁해결기준(공정거래위원회 고시 제2025-14호, 2025.12.18 시행) 장기 물품대여서비스업 — 의무사용기간 1년 초과면 잔여월 임대료의 10%, 1년 이하면 잔여월 임대료 30%와 임대료 총합 10% 중 적은 금액. 잔여월 임대료 = 월 임대료 × (의무사용일수 − 실제사용일수) ÷ 30.</li>'+
+      '<li><b>렌탈 해지 비용</b>한국소비자원(2026.1) — 2022년~2025년 6월 정수기 렌탈 해지비용 피해구제 83건 중 64건(77%)이 의무사용기간 종료 후 해지 사례.</li>'+
+      '<li><b>렌탈 이전설치비</b>SK매직 공식 안내(2026.1) 일반 28,000원·대용량 43,000원, 비교 사이트 기준 코웨이 약 6만원·LG전자 약 7만 8천원.</li>'+
+      '<li><b>인터넷 할인반환금</b>통신 3사 약관 — 누적 약정 할인액 × (1 − 감면율). KT 2023.9.8 이후 180일, SK브로드밴드 2023.9.27·LG유플러스 2023.11.1 이후 240일 기준. 3년 약정 500메가 해지 시점별 예시(2026.11 요금표) 12개월 12만 7천~23만 8천원, 18개월 14만 3천~26만 7천원, 36개월 0원.</li>'+
+      '<li><b>인터넷 출동비</b>3사 약관 — 평일 인터넷 단독 KT 36,000원, SK브로드밴드·LG유플러스 36,300원. 주말·야간 45,000원·45,375원.</li>'+
+      '<li><b>인터넷 사은품</b>판매점 공개 지급표(2026.11) 인터넷 단독 9만~23만원, 인터넷+TV 25만~52만원. 공식몰 상품권 표시는 단독 9만~15만원.</li>'+
+      '<li><b>허가·보험 조회</b>전국화물자동차운송주선사업연합회 ‘허가이사종합정보’에서 업체 상호로 조회. 적재물배상책임보험 가입이 허가 기준입니다.</li>'+
+    '</ol>'+
+    '<p class="src">확인 시점 2026년 12월 5일. 요금·약관은 바뀔 수 있으니 신청 전에 각 사 공식 안내를 다시 보세요.</p>';
   }
 
   function render(){
     if(state.step === 1) app.innerHTML = q1();
     else if(state.step === 2) app.innerHTML = q2();
     else if(state.step === 3) app.innerHTML = q3();
+    else if(state.step === 4) app.innerHTML = q4();
     else app.innerHTML = result();
     window.scrollTo(0,0);
     bind();
@@ -495,16 +880,27 @@
       b.addEventListener('click', function(){
         if(b.dataset.s){ state.s = b.dataset.s; state.step = 2; }
         else if(b.dataset.w){ state.w = b.dataset.w; state.step = 3; }
-        else { state.c = b.dataset.c; state.step = 4; }
+        else if(b.dataset.r){ state.r = b.dataset.r; state.step = 4; }
+        else { state.n = b.dataset.n; state.step = 5; }
         render();
       });
     });
     app.querySelectorAll('[data-back]').forEach(function(b){
       b.addEventListener('click', function(){ state.step = Number(b.dataset.back); render(); });
     });
+    app.querySelectorAll('[data-panel]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var p = document.getElementById('p-' + b.dataset.panel);
+        if(!p) return;
+        var open = p.hidden;
+        p.hidden = !open;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open) p.scrollIntoView({block:'nearest', behavior:'smooth'});
+      });
+    });
     var again = document.getElementById('againBtn');
     if(again) again.addEventListener('click', function(){
-      state = {step:1, s:null, w:null, c:null};
+      state = {step:1, s:null, w:null, r:null, n:null};
       render();
     });
     var share = document.getElementById('shareBtn');
@@ -520,22 +916,20 @@
 
   function resultText(){
     if(!last) return "";
-    var sz = SIZE[last.s], dt = WHEN[last.w], wr = WORRY[last.c];
-    var avg = Math.round(sz.avg*dt.f/10000)*10000;
-    return "내 이사 견적 10초 진단\n"+
-      "· 집: "+sz.lb+" (포장이사)\n"+
-      "· 날짜: "+dt.lb+"\n"+
-      "· 예상 평균: "+manWon(avg)+" (실 견적 평균 "+manWon(sz.avg)+")\n"+
-      "· 실제 견적 폭: "+man(sz.min)+"~"+man(sz.max)+"원\n"+
-      "· 입주청소: 평균 "+sz.cleanLb+"원 (별도)\n"+
-      "· 최대 걱정: "+wr.lb+"\n"+
+    var mv = moveCalc(), rc = rentalCalc(), nc = netCalc();
+    return "내 이사 3종 진단\n"+
+      "· 집: "+mv.sz.lb+" (포장이사)\n"+
+      "· 날짜: "+mv.dt.lb+" → 예상 "+manWon(mv.nowAvg)+"\n"+
+      "· 렌탈: "+RENTAL[last.r].short+" → "+(rc.head===0?"0원":man(rc.lo)+"~"+man(rc.head)+"원")+"\n"+
+      "· 인터넷: "+NET[last.n].short+" → "+(nc.hi===0?"해지 0원":man(nc.lo)+"~"+man(nc.head)+"원")+"\n"+
+      "세 계약 합계 "+man1(mv.lo+rc.lo+nc.lo)+"~"+man1(mv.hi+rc.hi+nc.hi)+"원\n"+
       "진단: "+SHARE_URL;
   }
 
   function doShare(){
     var text = resultText();
     if(navigator.share){
-      navigator.share({title:"내 이사 견적 10초 자가진단", text:text, url:SHARE_URL})
+      navigator.share({title:"내 이사 3종 진단", text:text, url:SHARE_URL})
         .catch(function(){ copy(text); showTextBox(text); });
       return;
     }
