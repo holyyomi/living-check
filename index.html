@@ -325,8 +325,8 @@
 
   var WHEN = {
     wd:{lb:"평일", short:"평일", sm:"월~목 · 가장 낮은 구간", f:1.00},
-    we:{lb:"주말", short:"주말", sm:"토·일 · 20~30% 할증", f:1.15},
-    holy:{lb:"손 없는 날·월말", short:"손없는 날", sm:"가장 비싼 구간", f:1.25},
+    we:{lb:"주말", short:"주말", sm:"토·일 · 20~30% 할증", f:1.20},
+    holy:{lb:"손 없는 날·월말", short:"손없는 날", sm:"가장 비싼 구간", f:1.30},
     tbd:{lb:"아직 안 정함", short:"날짜 미정", sm:"지금이 조정할 때", f:1.00}
   };
 
@@ -629,7 +629,7 @@
     var cmpFrom, cmpTo;
     if(state.w === "wd" || state.w === "tbd"){
       cmpFrom = {who:"평일 낮", val:man(mv.wdAvg)+"원"};
-      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(mv.wdAvg*1.15/10000)*10000)+"원"};
+      cmpTo = {who:"토요일로 잡으면", val:man(Math.round(mv.wdAvg*1.20/10000)*10000)+"원"};
     } else {
       cmpFrom = {who:mv.dt.lb+" 기준", val:man(mv.nowAvg)+"원"};
       cmpTo = {who:"평일로 옮기면", val:man(mv.wdAvg)+"원"};
