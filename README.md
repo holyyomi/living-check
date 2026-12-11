@@ -14,10 +14,32 @@
 var PARTNERS = {
   move:  {on:true,  url:"https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H"}, // 다이사
   clean: {on:true,  url:"https://app.ac/W3CQywJ03"},                                   // 숨고
-  rental:{on:false, url:"", name:""},   // ← 아정당 파트너스·링크프라이스 링크 발급 시 url+name+on:true
-  net:   {on:false, url:"", name:""}    // ← 위와 동일
+  rental:{on:false, url:"", name:""},   // ← 링크프라이스 LGE.COM 등 렌탈 CPS 딥링크 발급 시 url+name+on:true
+  net:   {on:false, url:"", name:""}    // ← 위와 동일 (가전·인터넷 딥링크)
 };
 ```
+
+**링크프라이스 전환 스위치(2026-12-11)**: `rental`·`net` 링크는 이미 `data-intent="rental_consult"`/`net_consult`, `data-partner="linkprice"`로 계측이 달려 있어, 딥링크가 승인되면 위 `url`·`name`만 채우고 `on:true`로 바꾸면 바로 전환이 잡힙니다. 현재는 링크프라이스 계정에 `LGE.COM` CPS 1.4% 외 가전·렌탈·인터넷 캠페인이 없어 `on:false`(체크리스트 노출) 상태입니다.
+
+## GA4 계측 (측정 ID `G-S65TFCQT4G`)
+
+- 속성 `HolyTem Insight`(564786185) / 스트림 `holyyomi 웹앱 (living-check · winter-check)`(16526867642).
+- `?src=` 또는 `?utm_source=`로 들어오면 `sessionStorage.cta_src`에 저장해 세션 동안 유지하고, `direct`가 기본값입니다.
+- CTA 클릭은 `cta_click` 이벤트로 전송합니다: `src`, `intent`, `app`, `focus`, `cta_text`.
+- intent 값: `move_quote`·`clean_quote`·`rental_consult`·`net_consult`·`checklist_move`·`checklist_clean`·`checklist_rental`·`checklist_net`·`checklist_src`·`share`.
+
+## 진입 분기 `?focus=` (2026-12-11)
+
+핀터레스트·블로그에서 렌탈·약정·청소로 들어온 사람이 이사 평수 Q1에 막히지 않게 하는 링크입니다.
+
+| 링크 | 시작 화면 | 채워 두는 값 |
+| --- | --- | --- |
+| `?focus=rental` | Q3 렌탈 질문 | 24평·날짜 미정·인터넷 확인 필요 |
+| `?focus=internet` (별칭 `net`) | Q4 인터넷 질문 | 24평·날짜 미정·렌탈 확인 필요 |
+| `?focus=cleaning` (별칭 `clean`) | Q1 평수 질문 → 바로 결과 | 날짜 미정·렌탈·인터넷 확인 필요 |
+| `?focus=move` | 기존 4문항 | 없음 |
+
+결과 화면 맨 위에 "○○부터 보시는 중입니다" 안내와 함께 무엇을 기준으로 계산했는지 적고, 해당 계약 카드를 맨 위에 배치합니다. `?src=`와 함께 쓸 수 있습니다(예: `?src=pinterest&focus=rental`).
 
 ## 수치 근거
 
