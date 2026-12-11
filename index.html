@@ -1218,6 +1218,7 @@
     if(goMove) goMove.addEventListener('click', function(){
       state = {step:1, s:null, w:null, r:null, n:null, c1:null, c2:null};
       fcfg = null;
+      window.__CTA_FOCUS = "none";
       try{
         document.title = "이사 견적 진단 10초, 렌턵 위약금·인터넷 약정까지";
         var mTag = document.querySelector(".top .tag"); if(mTag) mTag.textContent = "이사 · 렌턵 · 인터넷";
