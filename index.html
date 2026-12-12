@@ -268,6 +268,14 @@
   .cta[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .link-note{font-size:11.3px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
 
+  /* 쿠팡 파트너스 상품 */
+  .cp-ad{margin:12px 0 10px}
+  .cp-ad-b{margin:12px 0 0}
+  .cp-price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 11px}
+  .cp-price b{font-size:18.5px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .cp-price span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .cp-spec{font-size:11.5px;color:var(--ink-3);margin:0 0 9px;line-height:1.5}
+
   .panel{margin-top:11px;border-top:1px dashed var(--line-2);padding-top:13px}
   .panel[hidden]{display:none}
   .panel ol{margin:0;padding-left:17px;display:grid;gap:9px;font-size:13.1px;line-height:1.65;color:var(--ink-2)}
@@ -333,10 +341,43 @@
      · url 이 비어 있으면 깨진 링크 대신 확인 체크리스트가 열립니다.
      ──────────────────────────────────────────────────────────── */
   var PARTNERS = {
-    move:  {on:true,  url:"https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H"},
-    clean: {on:true,  url:"https://app.ac/W3CQywJ03"},
+    move:  {on:false, url:""},
+    clean: {on:false, url:""},
     rental:{on:false, url:"", name:""},
     net:   {on:false, url:"", name:""}
+  };
+
+  /* ────────────────────────────────────────────────────────────
+     쿠팡 파트너스 · 2026-12-12 발급 (파트너 ID AF2753763)
+     · 이사·청소·살림 흐름에 붙는 15~50만 원대 로켓배송 상품만 넣습니다.
+     · 가격 표기는 발급 시점 쿠팡 판매가이고, 쿠폰·특가에 따라 달라집니다.
+     · 공식 대가성 문구는 링크가 보이는 블록의 위·아래 두 곳에 고정합니다.
+     ──────────────────────────────────────────────────────────── */
+  var COUPANG = {
+    disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    updated: "2026년 12월 12일",
+    items: [
+      { key:"robot", tag:"로봇청소기", name:"샤오미 H50 로봇청소기", spec:"화이트 · OV43GL",
+        why:"이사한 첫 2~3주는 상자 부스러기와 먼지가 계속 나옵니다. 매일 들고 도는 대신 걸레까지 말려 두는 쪽으로 정리했습니다.",
+        chips:["로켓배송","물걸레 겸용","자동 걸레 건조"],
+        price:"380,800원", note:"정가 699,000원 · 45%",
+        url:"https://link.coupang.com/a/jp7HRciv7I" },
+      { key:"steam", tag:"스팀청소", name:"비쎌 슬림 스팀청소기", spec:"BA-BS2233S · 혼합색상",
+        why:"입주청소를 맡겨도 바닥에 붙은 본드 자국과 베란다 물때는 남습니다. 이사 전날 빈집에서 한 번 돌리는 용도로 씁니다.",
+        chips:["스팀 물걸레","로켓배송"],
+        price:"228,000원", note:"정가 328,000원 · 30%",
+        url:"https://link.coupang.com/a/jp7RnuzuV2" },
+      { key:"food", tag:"음식물처리기", name:"미닉스 더 플렌더 mini", spec:"MNFD-300G · 그레이지",
+        why:"새 집 주방에 음식물 수거함을 두기 싫을 때 쓰는 쪽입니다. 하루치를 건조·분쇄해 두면 냄새와 벌레 문제를 줄일 수 있습니다.",
+        chips:["건조분쇄","가정용","로켓배송"],
+        price:"275,000원", note:"정가 499,000원 · 44%",
+        url:"https://link.coupang.com/a/jp7LebBPGK" },
+      { key:"humid", tag:"가습기", name:"조지루시 가열식 가습기 4L", spec:"EE-DVH35K · 화이트",
+        why:"이사한 집 첫 겨울은 습도부터 무너집니다. 가열식은 끓여서 내보내는 방식이라 세균 걱정은 덜하지만, 물때는 자주 닦아야 합니다.",
+        chips:["가열식","4L","로켓배송"],
+        price:"280,790원", note:"정가 329,000원 · 14%",
+        url:"https://link.coupang.com/a/jp7M5urqzA" }
+    ]
   };
   var SHARE_URL = "https://holyyomi.github.io/living-check/";
   var HA_CHECK = "http://www.xn--o39a150b12ef3p.org/Service.aspx";
@@ -702,6 +743,26 @@
     return "평일로 잡은 건 잘한 선택입니다. 같은 날짜에 렌탈 해지와 인터넷 약정까지 같이 정리하면 옮기는 날 한 번에 끝납니다.";
   }
 
+  /* 쿠팡 파트너스 블록 · 공식 대가성 문구를 위·아래에 두고 상품 카드를 깔아 둡니다 */
+  function cpBlock(){
+    var cards = COUPANG.items.map(function(p, i){
+      return '<article class="item'+(i === 0 ? ' main' : '')+'">'+
+        '<div class="item-top"><span class="rank">'+esc(p.tag)+'</span><span class="nm">'+esc(p.name)+'</span></div>'+
+        '<p class="cp-spec">'+esc(p.spec)+'</p>'+
+        '<p class="why">'+esc(p.why)+'</p>'+
+        '<div class="chips">'+p.chips.map(function(c){ return '<span class="chip">'+esc(c)+'</span>'; }).join('')+'</div>'+
+        '<div class="cp-price"><b>'+esc(p.price)+'</b><span>'+esc(p.note)+'</span></div>'+
+        '<a class="cta" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored" data-intent="cp_'+esc(p.key)+'" data-partner="coupang">쿠팡에서 상품 보기 '+IC.out+'</a>'+
+      '</article>';
+    }).join('');
+    return '<h2 class="solve-h">'+IC.box+' 이사 끝나면 바로 쓰는 살림 장비</h2>'+
+      '<p class="solve-sub">이사한 뒤 첫 달에 지출이 몰리는 것들입니다. 지금 파는 것 중에서만 골라 가격을 그대로 적었습니다.</p>'+
+      '<p class="adline cp-ad">'+esc(COUPANG.disclosure)+'</p>'+
+      cards+
+      '<p class="adline cp-ad cp-ad-b">'+esc(COUPANG.disclosure)+'</p>'+
+      '<p class="link-note">표기 가격은 '+esc(COUPANG.updated)+' 쿠팡 판매가 기준입니다. 쿠폰·특가·재고에 따라 달라지고, 실제 결제 금액은 상품 페이지에서 확인하세요.</p>';
+  }
+
   function result(){
     var mv = moveCalc(), rc = rentalCalc(), nc = netCalc();
     last = {s:state.s, w:state.w, r:state.r, n:state.n};
@@ -827,11 +888,11 @@
 
     /* 제휴·상담 영역 */
     var moveCta = PARTNERS.move.on
-      ? '<a class="cta" href="'+PARTNERS.move.url+'" target="_blank" rel="noopener sponsored" data-intent="move_quote" data-partner="dbdbdeep">무료 방문견적 신청 '+IC.out+'</a>'
+      ? '<a class="cta" href="'+PARTNERS.move.url+'" target="_blank" rel="noopener sponsored" data-intent="move_quote">무료 방문견적 신청 '+IC.out+'</a>'
       : '<button class="cta" type="button" data-panel="move" data-intent="checklist_move">이사 상담 전 확인 5가지 '+IC.chev+'</button><div class="panel" id="p-move" hidden>'+movePanel()+'</div>';
 
     var cleanCta = PARTNERS.clean.on
-      ? '<a class="cta" href="'+PARTNERS.clean.url+'" target="_blank" rel="noopener sponsored" data-intent="clean_quote" data-partner="soomgo">숨고에서 견적 비교 '+IC.out+'</a>'
+      ? '<a class="cta" href="'+PARTNERS.clean.url+'" target="_blank" rel="noopener sponsored" data-intent="clean_quote">청소 견적 비교 '+IC.out+'</a>'
       : '<button class="cta" type="button" data-panel="clean" data-intent="checklist_clean">청소 견적 확인 '+IC.chev+'</button><div class="panel" id="p-clean" hidden>'+cleanPanel()+'</div>';
 
     var rentalItem = PARTNERS.rental.on
@@ -857,21 +918,20 @@
     var solve =
       '<div class="solve">'+
         '<h2 class="solve-h">'+IC.truck+' 견적은 한 곳보다 세 곳</h2>'+
-        '<p class="solve-sub">조건만 넣으면 방문 견적을 받아 비교할 수 있습니다. 신청은 무료입니다.</p>'+
+        '<p class="solve-sub">방문 견적은 무료입니다. 어느 업체에 무엇을 물을지 먼저 정리했습니다.</p>'+
 
         '<div class="sub-h"><span class="no">계약 ①</span>이사·청소</div>'+
         '<article class="item main">'+
-          '<div class="item-top"><span class="rank">이사</span><span class="nm">다이사 · 무료 방문견적 신청</span></div>'+
-          '<p class="why">가정·소형·사무실 이사 조건을 한 번에 넣고, 잘하는 포장이사 업체의 방문 견적을 받아 비교합니다. 이사 날짜는 90일 이내로 신청할 수 있습니다.</p>'+
-          '<div class="chips"><span class="chip">무료 방문견적</span><span class="chip">가정·소형·사무실</span><span class="chip">90일 이내</span></div>'+
+          '<div class="item-top"><span class="rank">이사</span><span class="nm">이사 방문견적, 신청 전 확인 5가지</span></div>'+
+          '<p class="why">전화로 들은 금액은 계약 금액이 아닙니다. 같은 조건으로 세 곳에서 방문 견적을 받고, 사다리차·에어컨 이전설치 포함 여부를 견적서에 적어 달라고 하세요.</p>'+
+          '<div class="chips"><span class="chip">방문 견적 3곳</span><span class="chip">사다리차 포함 여부</span><span class="chip">추가 비용 문장</span></div>'+
           moveCta+
         '</article>'+
         '<article class="item">'+
-          '<div class="item-top"><span class="rank">청소·비교</span><span class="nm">숨고 · 이사·입주청소 견적 비교</span></div>'+
-          '<p class="why">이사업체 외에 입주청소·이사청소 업체도 같은 방식으로 견적을 받아 볼 수 있습니다. 청소는 이사 비용에 포함되지 않으니 따로 잡아 두세요.</p>'+
-          '<div class="chips"><span class="chip">입주청소</span><span class="chip">이사청소</span><span class="chip">업체 비교</span></div>'+
+          '<div class="item-top"><span class="rank">청소·비교</span><span class="nm">입주청소, 견적 비교 전 확인 3가지</span></div>'+
+          '<p class="why">입주청소는 이사 비용에 포함되지 않습니다. 평당 단가와 포함 항목을 같은 기준으로 받아 비교하고, 곰팡이·창문 스티커처럼 따로 붙는 항목을 미리 확인하세요.</p>'+
+          '<div class="chips"><span class="chip">입주청소</span><span class="chip">이사청소</span><span class="chip">별도 항목</span></div>'+
           cleanCta+
-          '<p class="link-note">앱이 설치돼 있으면 앱으로, 없으면 웹으로 열립니다.</p>'+
         '</article>'+
 
         '<div class="sub-h"><span class="no">계약 ②③</span>렌탈 · 인터넷</div>'+
@@ -883,7 +943,7 @@
       '</div>';
 
     return '<section class="fadein">'+
-      '<p class="adline">이 페이지의 제휴 링크를 통해 상담·신청하시면 일정액의 수수료를 제공받습니다.</p>'+
+      '<p class="adline">이 페이지에는 쿠팡 파트너스 제휴 링크가 있고, 링크를 통해 구매하면 일정액의 수수료를 제공받습니다. 상품 가격은 쿠팡이 정합니다.</p>'+
       '<div class="res-head">'+
         '<span class="kicker">진단 완료</span>'+
         '<h1>'+headText(mv)+'</h1>'+
@@ -895,6 +955,7 @@
         : focusKey === "net" ? netCard + moveCard + rentalCard
         : moveCard + rentalCard + netCard)+
       plan+
+      cpBlock()+
       solve+
       '<div class="acts">'+
         '<button class="btn primary" type="button" id="shareBtn" data-intent="share">'+IC.share+' 결과 공유</button>'+
@@ -913,7 +974,7 @@
 
       '<p class="foot"><b>홀리템 모먼츠 · 이사 준비 진단</b><br>'+
       '이 진단은 공개된 통계와 약관을 정리한 참고 자료이고, 금액을 보장하지 않습니다. 이사 견적 평균은 자리톡 공개 집계(포장이사 4,228건·입주청소 5,594건, 2026년 조회)이며 날짜 할증 20~30%와 사다리차 12만~31만원은 업체·플랫폼 공개 요금표를 교차 확인한 값입니다. 렌탈 위약금은 소비자분쟁해결기준(공정위 고시 제2025-14호) 장기 물품대여서비스업 기준선이고, 인터넷 할인반환금은 통신 3사 약관 산식에 공개 요금 예시를 적용한 값입니다.<br>'+
-      '이 페이지의 상담·견적 링크는 제휴 활동 링크이며, 신청이 이루어질 경우 수수료를 받습니다. 신청·상담은 무료이고 금액은 업체가 제시합니다.</p>'+
+      '이사·청소 견적은 업체가 제시하는 금액이고, 이 페이지는 어느 업체와도 계약을 대신하지 않습니다. 살림 장비 카드의 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 받습니다.</p>'+
     '</section>';
   }
 

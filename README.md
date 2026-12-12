@@ -4,29 +4,46 @@
 
 - https://holyyomi.github.io/living-check/
 - 외부 리소스 없이 단일 `index.html`로 동작합니다. (다크모드·390px 대응)
-- 제휴 링크가 있는 결과 화면(이사·청소) 맨 위에 대가성 문구를 표기합니다. 신용 점검 화면은 제휴 링크가 없어 문구를 넣지 않습니다.
+- 제휴는 **쿠팡 파트너스 상품 링크만** 둡니다. 링크가 보이는 "이사 끝나면 바로 쓰는 살림 장비" 블록 위·아래에 공식 대가성 문구(`이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 고정합니다. 신용 점검 화면(`?focus=credit`)은 제휴 링크가 없어 문구를 넣지 않습니다.
 
-## 제휴 링크 교체 (1분)
+## 쿠팡 파트너스 링크 (2026-12-12)
 
-`index.html` 안의 `PARTNERS` 객체만 고치면 됩니다. `url`이 비어 있거나 `on:false`이면 깨진 링크 대신 '상담 전 확인 체크리스트'가 열립니다.
+`index.html` 안의 `COUPANG` 객체만 고치면 됩니다. `items` 배열의 `url`·`price`·`note`·`why`를 바꾸면 카드에 그대로 반영됩니다. 링크는 파트너스 → 링크 생성 → 상품 링크에서 상품을 고르고 **rocket 필터**를 켠 뒤 발급한 `https://link.coupang.com/a/...` 단축 URL입니다.
 
 ```js
-var PARTNERS = {
-  move:  {on:true,  url:"https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H"}, // 다이사
-  clean: {on:true,  url:"https://app.ac/W3CQywJ03"},                                   // 숨고
-  rental:{on:false, url:"", name:""},   // 자체 딥링크가 생기면 url+name 채우고 on:true
-  net:   {on:false, url:"", name:""}    // 위와 동일 (가전·인터넷 딥링크)
+var COUPANG = {
+  disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, ...",
+  updated: "2026년 12월 12일",            // 가격 기준일
+  items: [ { key:"robot", tag:"로봇청소기", name:"샤오미 H50 로봇청소기", spec:"화이트 · OV43GL",
+             why:"...", chips:["로켓배송","물걸레 겸용"], price:"380,800원", note:"정가 699,000원 · 45%",
+             url:"https://link.coupang.com/a/jp7HRciv7I" }, /* steam · food · humid */ ]
 };
 ```
 
-**2026-12-12 링크프라이스 전면 제외**: 링크프라이스 금융 4종(올크레딧·NICE지키미 `newtip.net` 링크, 사이트 코드 `A100711630`)과 `data-partner="linkprice"` 계측을 전부 제거했습니다. 이 페이지에는 링크프라이스 외부 링크가 없습니다. `?focus=credit`은 링크 없는 순수 점검 안내로 유지합니다.
+- 상품 선정 기준: 15~50만 원대 로켓배송 생활가전(로봇청소기·스팀청소기·음식물처리기·가열식 가습기). 3~5만 원대 소형 상품은 넣지 않습니다.
+- 수수료율은 카테고리·상품별로 쿠팡이 정하고 파트너스 화면에 표시되지 않으므로 페이지에 요율을 쓰지 않습니다.
+
+## 상담·견적 링크 (`PARTNERS`)
+
+2026-12-12부터 `move`·`clean`은 `on:false`입니다(디비디비딥·숨고 제거). `url`이 비어 있거나 `on:false`이면 깨진 링크 대신 '상담 전 확인 체크리스트'가 열립니다.
+
+```js
+var PARTNERS = {
+  move:  {on:false, url:""},
+  clean: {on:false, url:""},
+  rental:{on:false, url:"", name:""},
+  net:   {on:false, url:"", name:""}
+};
+```
+
+**2026-12-12 링크프라이스 전면 제외**: 링크프라이스 금융 4종(올크레딧·NICE지키미 `newtip.net` 링크, 사이트 코드 `A100711630`)과 `data-partner="linkprice"` 계측을 전부 제거했습니다. **같은 날 디비디비딥·숨고(아정당) 등 비쿠팡 제휴도 제거**했고, 남은 외부 제휴 링크는 쿠팡 파트너스 4건뿐입니다. `?focus=credit`은 링크 없는 순수 점검 안내로 유지합니다.
 
 ## GA4 계측 (측정 ID `G-S65TFCQT4G`)
 
 - 속성 `HolyTem Insight`(564786185) / 스트림 `holyyomi 웹앱 (living-check · winter-check)`(16526867642).
 - `?src=` 또는 `?utm_source=`로 들어오면 `sessionStorage.cta_src`에 저장해 세션 동안 유지하고, `direct`가 기본값입니다.
 - CTA 클릭은 `cta_click` 이벤트로 전송합니다: `src`, `intent`, `app`, `focus`, `cta_text`.
-- intent 값: `move_quote`·`clean_quote`·`rental_consult`·`net_consult`·`checklist_move`·`checklist_clean`·`checklist_rental`·`checklist_net`·`checklist_credit`·`checklist_src`·`share`.
+- intent 값: `cp_robot`·`cp_steam`·`cp_food`·`cp_humid`(쿠팡) · `checklist_move`·`checklist_clean`·`checklist_rental`·`checklist_net`·`checklist_credit`·`checklist_src`·`share` · (`PARTNERS`에 url을 채우면 `move_quote`·`clean_quote`·`rental_consult`·`net_consult`).
 
 ## 진입 분기 `?focus=` (2026-12-11)
 
