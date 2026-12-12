@@ -4,7 +4,7 @@
 
 - https://holyyomi.github.io/living-check/
 - 외부 리소스 없이 단일 `index.html`로 동작합니다. (다크모드·390px 대응)
-- 결과 화면 최상단 첫 줄에 대가성 문구를 표기합니다.
+- 제휴 링크가 있는 결과 화면(이사·청소) 맨 위에 대가성 문구를 표기합니다. 신용 점검 화면은 제휴 링크가 없어 문구를 넣지 않습니다.
 
 ## 제휴 링크 교체 (1분)
 
@@ -14,23 +14,19 @@
 var PARTNERS = {
   move:  {on:true,  url:"https://dbdbdeep.com/ma/link.php?lncd=S00276387CC06061568H"}, // 다이사
   clean: {on:true,  url:"https://app.ac/W3CQywJ03"},                                   // 숨고
-  rental:{on:false, url:"", name:""},   // ← 링크프라이스 LGE.COM 등 렌탈 CPS 딥링크 발급 시 url+name+on:true
-  net:   {on:false, url:"", name:""},   // ← 위와 동일 (가전·인터넷 딥링크)
-  credit:{on:true,  url:"https://newtip.net/click.php?m=allcredit&a=A100711630&l=0000", name:"올크레딧 무료 신용점수 조회"},
-  nice:  {on:true,  url:"https://newtip.net/click.php?m=mycredit1&a=A100711630&l=0000", name:"NICE지키미 무료 신용조회"}
+  rental:{on:false, url:"", name:""},   // 자체 딥링크가 생기면 url+name 채우고 on:true
+  net:   {on:false, url:"", name:""}    // 위와 동일 (가전·인터넷 딥링크)
 };
 ```
 
-`credit`·`nice`는 링크프라이스 금융 4종(2026-12-11 승인, 사이트 코드 **A100711630** = living-check). 올크레딧 24%·NICE지키미 21%, 둘 다 광고효과인정기간 20일입니다. `a=` 값은 링크가 실제로 노출되는 등록 사이트 코드와 맞춰야 하므로 이 사이트의 코드를 그대로 쓸니다.
-
-**링크프라이스 전환 스위치(2026-12-11)**: `rental`·`net` 링크는 이미 `data-intent="rental_consult"`/`net_consult`, `data-partner="linkprice"`로 계측이 달려 있어, 딥링크가 승인되면 위 `url`·`name`만 채우고 `on:true`로 바꾸면 바로 전환이 잡힙니다. 현재는 링크프라이스 계정에 `LGE.COM` CPS 1.4% 외 가전·렌탈·인터넷 캠페인이 없어 `on:false`(체크리스트 노출) 상태입니다.
+**2026-12-12 링크프라이스 전면 제외**: 링크프라이스 금융 4종(올크레딧·NICE지키미 `newtip.net` 링크, 사이트 코드 `A100711630`)과 `data-partner="linkprice"` 계측을 전부 제거했습니다. 이 페이지에는 링크프라이스 외부 링크가 없습니다. `?focus=credit`은 링크 없는 순수 점검 안내로 유지합니다.
 
 ## GA4 계측 (측정 ID `G-S65TFCQT4G`)
 
 - 속성 `HolyTem Insight`(564786185) / 스트림 `holyyomi 웹앱 (living-check · winter-check)`(16526867642).
 - `?src=` 또는 `?utm_source=`로 들어오면 `sessionStorage.cta_src`에 저장해 세션 동안 유지하고, `direct`가 기본값입니다.
 - CTA 클릭은 `cta_click` 이벤트로 전송합니다: `src`, `intent`, `app`, `focus`, `cta_text`.
-- intent 값: `move_quote`·`clean_quote`·`rental_consult`·`net_consult`·`credit_check`·`credit_check_nice`·`checklist_move`·`checklist_clean`·`checklist_rental`·`checklist_net`·`checklist_credit`·`checklist_src`·`share`.
+- intent 값: `move_quote`·`clean_quote`·`rental_consult`·`net_consult`·`checklist_move`·`checklist_clean`·`checklist_rental`·`checklist_net`·`checklist_credit`·`checklist_src`·`share`.
 
 ## 진입 분기 `?focus=` (2026-12-11)
 
@@ -46,7 +42,7 @@ var PARTNERS = {
 
 결과 화면 맨 위에 "○○부터 보시는 중입니다" 안내와 함께 무엇을 기준으로 계산했는지 적고, 해당 계약 카드를 맨 위에 배치합니다. `?src=`와 함께 쓸 수 있습니다(예: `?src=pinterest&focus=rental`).
 
-`?focus=credit`은 이사 4문항과 별도인 2문항(신용점수 확인 시점 → 대출·카드 계획) 흐름으로 들어가고, 결과에 신용점수 무료 열람 카드와 올크레딧·NICE지키미 CTA가 나옵니다. 머리말·태그·제목도 신용 점검으로 바뀝니다. 이사 진단 결과 하단에는 같은 금융 CTA가 '생활비' 블록으로 들어갑니다.
+`?focus=credit`은 이사 4문항과 별도인 2문항(신용점수 확인 시점 → 대출·카드 계획) 흐름으로 들어가고, 결과에 신용점수 무료 열람 카드와 금감원·KCB 공시 근거가 나옵니다. 머리말·태그·제목도 신용 점검으로 바뀝니다. 이사 진단 결과 하단에는 같은 점검 안내가 '생활비' 블록으로 들어갑니다. 2026-12-12 링크프라이스 제외 이후 이 화면과 블록에는 외부 제휴 링크가 없고 확인 체크리스트만 열립니다.
 
 ## 수치 근거
 
