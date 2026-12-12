@@ -357,26 +357,26 @@
     disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     updated: "2026년 12월 12일",
     items: [
-      { key:"robot", tag:"로봇청소기", name:"샤오미 H50 로봇청소기", spec:"화이트 · OV43GL",
-        why:"이사한 첫 2~3주는 상자 부스러기와 먼지가 계속 나옵니다. 매일 들고 도는 대신 걸레까지 말려 두는 쪽으로 정리했습니다.",
-        chips:["로켓배송","물걸레 겸용","자동 걸레 건조"],
-        price:"380,800원", note:"정가 699,000원 · 45%",
-        url:"https://link.coupang.com/a/jp7HRciv7I" },
-      { key:"steam", tag:"스팀청소", name:"비쎌 슬림 스팀청소기", spec:"BA-BS2233S · 혼합색상",
-        why:"입주청소를 맡겨도 바닥에 붙은 본드 자국과 베란다 물때는 남습니다. 이사 전날 빈집에서 한 번 돌리는 용도로 씁니다.",
-        chips:["스팀 물걸레","로켓배송"],
-        price:"228,000원", note:"정가 328,000원 · 30%",
-        url:"https://link.coupang.com/a/jp7RnuzuV2" },
-      { key:"food", tag:"음식물처리기", name:"미닉스 더 플렌더 mini", spec:"MNFD-300G · 그레이지",
-        why:"새 집 주방에 음식물 수거함을 두기 싫을 때 쓰는 쪽입니다. 하루치를 건조·분쇄해 두면 냄새와 벌레 문제를 줄일 수 있습니다.",
-        chips:["건조분쇄","가정용","로켓배송"],
-        price:"275,000원", note:"정가 499,000원 · 44%",
-        url:"https://link.coupang.com/a/jp7LebBPGK" },
-      { key:"humid", tag:"가습기", name:"조지루시 가열식 가습기 4L", spec:"EE-DVH35K · 화이트",
-        why:"이사한 집 첫 겨울은 습도부터 무너집니다. 가열식은 끓여서 내보내는 방식이라 세균 걱정은 덜하지만, 물때는 자주 닦아야 합니다.",
-        chips:["가열식","4L","로켓배송"],
-        price:"280,790원", note:"정가 329,000원 · 14%",
-        url:"https://link.coupang.com/a/jp7M5urqzA" }
+      { key:"mold", tag:"곰팡이·줄눈", name:"스웰데이 곰팡이제거제 고농축 젤타입", spec:"250ml × 3개",
+        why:"입주청소를 맡겨도 욕실 실리콘과 창틀 줄눈의 검은 자국은 그대로 남습니다. 액체처럼 흘러내리지 않는 젤이라 바르고 두었다가 닦으면 됩니다.",
+        chips:["로켓배송","바르는 젤","250ml×3"],
+        price:"14,850원", note:"상품평 227 · 3개 기준",
+        url:"https://link.coupang.com/a/jp9M6GEfeK" },
+      { key:"wind", tag:"문풍지", name:"코멧 국내생산 사계절 우레탄 문풍지 3M", spec:"10개입",
+        why:"이사 온 집 창문에서 바람이 새면 첫 달 난방비가 먼저 올라갑니다. 3m짜리 열 개면 창문 몇 개는 그날 붙이고도 남습니다.",
+        chips:["로켓배송","국내생산","3m×10"],
+        price:"11,650원", note:"정가 13,200원 · 11%",
+        url:"https://link.coupang.com/a/jp9ONH1TvU" },
+      { key:"drain", tag:"배수구", name:"에어스케이프 끝판왕 하수구트랩", spec:"1개",
+        why:"이사 첫 주에 가장 먼저 올라오는 게 배수구 냄새입니다. 트랩 하나 끼우면 물은 내려가고 냄새와 벌레는 막힙니다.",
+        chips:["로켓배송","냄새 차단","트랩형"],
+        price:"24,900원", note:"정가 29,900원 · 16%",
+        url:"https://link.coupang.com/a/jp9zr3wgkC" },
+      { key:"scrub", tag:"청소", name:"스카치브라이트 무세제 멜라민폼 매직클리너 40p", spec:"1개 · 40매",
+        why:"입주청소 뒤에도 스위치, 문손잡이, 싱크대 자국은 남습니다. 물만 묻혀 쓰는 40매라 이사 마무리 한 달은 버팁니다.",
+        chips:["로켓배송","무세제","40매"],
+        price:"23,900원", note:"정가 50,500원 · 52%",
+        url:"https://link.coupang.com/a/jp9BxmyHPU" }
     ]
   };
   var SHARE_URL = "https://holyyomi.github.io/living-check/";
@@ -755,8 +755,8 @@
         '<a class="cta" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored" data-intent="cp_'+esc(p.key)+'" data-partner="coupang">쿠팡에서 상품 보기 '+IC.out+'</a>'+
       '</article>';
     }).join('');
-    return '<h2 class="solve-h">'+IC.box+' 이사 끝나면 바로 쓰는 살림 장비</h2>'+
-      '<p class="solve-sub">이사한 뒤 첫 달에 지출이 몰리는 것들입니다. 지금 파는 것 중에서만 골라 가격을 그대로 적었습니다.</p>'+
+    return '<h2 class="solve-h">'+IC.box+' 이사 끝나면 그날 바로 쓰는 살림템</h2>'+
+      '<p class="solve-sub">고민할 값이 아닌 것들만 골랐습니다. 이사 첫 주에 실제로 손이 가는 순서이고, 가격은 그대로 적었습니다.</p>'+
       '<p class="adline cp-ad">'+esc(COUPANG.disclosure)+'</p>'+
       cards+
       '<p class="adline cp-ad cp-ad-b">'+esc(COUPANG.disclosure)+'</p>'+
