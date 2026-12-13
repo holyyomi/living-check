@@ -117,6 +117,12 @@
   .brand svg{width:17px;height:17px;flex:none}
   .tag{font-size:11.5px;font-weight:700;color:var(--green);border:1px solid var(--line-2);
     border-radius:999px;padding:4px 10px;white-space:nowrap;letter-spacing:.02em}
+  a.tag{text-decoration:none;display:inline-block}
+  a.tag:active{transform:scale(.97)}
+  .kit-line{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--green-soft);
+    border:1px solid rgba(11,122,99,.18);font-size:12.4px;line-height:1.62;color:var(--ink-2)}
+  .kit-line b{color:var(--ink);font-weight:750}
+  .kit-line a{color:var(--green);font-weight:750;text-decoration:none;border-bottom:1px solid currentColor}
 
   /* 진행 */
   .progress{display:flex;align-items:center;gap:6px;margin-bottom:24px}
@@ -325,7 +331,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v9"/></svg>
       <span>홀리템 모먼츠 · 이사 준비 진단</span>
     </div>
-    <span class="tag">이사 · 렌탈 · 인터넷</span>
+    <a class="tag" href="move-in-kit.html" data-intent="kit_entry_top">첫 장바구니 15종</a>
   </header>
   <div id="app" aria-live="polite"></div>
 </div>
@@ -744,6 +750,20 @@
   }
 
   /* 쿠팡 파트너스 블록 · 공식 대가성 문구를 위·아래에 두고 상품 카드를 깔아 둡니다 */
+  /* 이사 첫날 장바구니(move-in-kit.html) 진입 카드 */
+  function kitEntry(){
+    return '<div class="solve">'+
+      '<h2 class="solve-h">'+IC.box+' 이사 첫날 장바구니 15종</h2>'+
+      '<p class="solve-sub">견적·계약과 별개로, 입주 첫날 사야 하는 것만 모았습니다. 없는 것만 체크하면 합계가 바로 나옵니다.</p>'+
+      '<article class="item main">'+
+        '<div class="item-top"><span class="rank">장바구니</span><span class="nm">입주 첫날 없는 것만 체크하는 15종</span></div>'+
+        '<p class="why">현관·창문 4종, 욕실·배수구 4종, 주방·청소 4종, 전기·수납 3종. 전부 로켓배송 1만~4만 원대이고, 15종 합계는 301,450원입니다. 이미 있는 건 체크를 풀면 그만큼 빠집니다.</p>'+
+        '<div class="chips"><span class="chip">로켓배송</span><span class="chip">15종</span><span class="chip">체크하면 합계</span></div>'+
+        '<a class="cta" href="move-in-kit.html" data-intent="kit_entry">장바구니 체크리스트 열기 '+IC.out+'</a>'+
+      '</article>'+
+    '</div>';
+  }
+
   function cpBlock(){
     var cards = COUPANG.items.map(function(p, i){
       return '<article class="item'+(i === 0 ? ' main' : '')+'">'+
@@ -956,6 +976,7 @@
         : moveCard + rentalCard + netCard)+
       plan+
       cpBlock()+
+      kitEntry()+
       solve+
       '<div class="acts">'+
         '<button class="btn primary" type="button" id="shareBtn" data-intent="share">'+IC.share+' 결과 공유</button>'+
