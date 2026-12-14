@@ -200,8 +200,87 @@
     opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;max-width:calc(100vw - 32px);text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+  /* ── 세트 탭 (A~D) ── */
+  .scenario{grid-template-columns:1fr 1fr}
+  .scenario button{border-radius:12px;min-height:56px}
+  .scenario button b{font-size:13.4px;font-weight:800;letter-spacing:-.02em;display:block}
+  .scenario button span{font-size:10.8px;font-weight:700;color:var(--ink-3);margin-top:2px}
+  .scenario button[aria-selected="true"] b{color:#F3FCF8}
+  @media (min-width:600px){ .scenario{grid-template-columns:repeat(4,1fr)} }
+  @media (min-width:1000px){ .zones{display:block;max-width:760px;margin:0 auto} }
+  .zone[hidden]{display:none}
+  .zone-h h2 .cd{color:var(--green);margin-right:6px}
+  /* ── 이사 후 할 일 3개 ── */
+  .after3{margin:0 0 22px;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+  .after3 h2{margin:0 0 3px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .after3 p.lead{margin:0 0 10px;font-size:12.3px;color:var(--ink-2);line-height:1.6}
+  .after3 ul{list-style:none;margin:0;padding:0}
+  .after3 li{border-top:1px solid var(--line);padding:9px 0;font-size:12.8px;color:var(--ink-2);line-height:1.55}
+  .after3 li:first-child{border-top:0;padding-top:0}
+  .after3 li b{display:block;font-size:13px;font-weight:750;color:var(--ink);margin-bottom:2px}
+  .after3 a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+  /* ── 골드박스 · 쿠팡 검색 ── */
+  .kw{margin:0 0 22px}
+  .kw-h{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+  .kw-h svg{width:17px;height:17px;flex:none;color:var(--green)}
+  .gold{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;margin:0 0 11px;padding:13px 16px;border-radius:14px;text-decoration:none;background:var(--green);color:#F3FCF8;border:1px solid transparent}
+  @media (prefers-color-scheme: dark){ .gold{color:#0C1310} }
+  .gold .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .gold .t b{font-size:14.6px;font-weight:800;letter-spacing:-.02em}
+  .gold .t span{font-size:11.5px;opacity:.85;line-height:1.4}
+  .gold svg{width:16px;height:16px;flex:none}
+  .kwsearch{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px}
+  .kwsearch p.se-h{margin:0 0 9px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .seform{display:flex;align-items:stretch;gap:6px}
+  .seform input{flex:1;min-width:0;height:44px;border-radius:11px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;padding:0 12px}
+  .seform input::placeholder{color:var(--ink-3)}
+  .seform button{flex:none;width:48px;height:44px;border-radius:11px;cursor:pointer;border:1px solid transparent;background:var(--green);color:#F3FCF8;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){ .seform button{color:#0C1310} }
+  .seform button svg{width:18px;height:18px}
+  .kwfine{font-size:11.1px;color:var(--ink-3);line-height:1.55;margin:9px 0 0}
+
+  /* ── 세트 탭 (A~D) ── */
+  .scenario{grid-template-columns:1fr 1fr}
+  .scenario button{border-radius:12px;min-height:56px}
+  .scenario button b{font-size:13.4px;font-weight:800;letter-spacing:-.02em;display:block}
+  .scenario button span{font-size:10.8px;font-weight:700;color:var(--ink-3);margin-top:2px}
+  .scenario button[aria-selected="true"] b{color:#F3FCF8}
+  @media (min-width:600px){ .scenario{grid-template-columns:repeat(4,1fr)} }
+  @media (min-width:1000px){ .zones{display:block;max-width:760px;margin:0 auto} }
+  .zone[hidden]{display:none}
+  .zone-h h2 .cd{color:var(--green);margin-right:6px}
+  /* ── 이사 후 할 일 3개 ── */
+  .after3{margin:0 0 22px;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+  .after3 h2{margin:0 0 3px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .after3 p.lead{margin:0 0 10px;font-size:12.3px;color:var(--ink-2);line-height:1.6}
+  .after3 ul{list-style:none;margin:0;padding:0}
+  .after3 li{border-top:1px solid var(--line);padding:9px 0;font-size:12.8px;color:var(--ink-2);line-height:1.55}
+  .after3 li:first-child{border-top:0;padding-top:0}
+  .after3 li b{display:block;font-size:13px;font-weight:750;color:var(--ink);margin-bottom:2px}
+  .after3 a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+  /* ── 골드박스 · 쿠팡 검색 ── */
+  .kw{margin:0 0 22px}
+  .kw-h{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+  .kw-h svg{width:17px;height:17px;flex:none;color:var(--green)}
+  .gold{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;margin:0 0 11px;padding:13px 16px;border-radius:14px;text-decoration:none;background:var(--green);color:#F3FCF8;border:1px solid transparent}
+  @media (prefers-color-scheme: dark){ .gold{color:#0C1310} }
+  .gold .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .gold .t b{font-size:14.6px;font-weight:800;letter-spacing:-.02em}
+  .gold .t span{font-size:11.5px;opacity:.85;line-height:1.4}
+  .gold svg{width:16px;height:16px;flex:none}
+  .kwsearch{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px}
+  .kwsearch p.se-h{margin:0 0 9px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .seform{display:flex;align-items:stretch;gap:6px}
+  .seform input{flex:1;min-width:0;height:44px;border-radius:11px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;padding:0 12px}
+  .seform input::placeholder{color:var(--ink-3)}
+  .seform button{flex:none;width:48px;height:44px;border-radius:11px;cursor:pointer;border:1px solid transparent;background:var(--green);color:#F3FCF8;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){ .seform button{color:#0C1310} }
+  .seform button svg{width:18px;height:18px}
+  .kwfine{font-size:11.1px;color:var(--ink-3);line-height:1.55;margin:9px 0 0}
 </style>
 </head>
+
 <body>
 <div class="wrap">
   <header class="top">
@@ -216,19 +295,21 @@
 
   <section class="hero">
     <p class="kicker">이사 D-day · 첫 장바구니</p>
-    <h1>이사 첫날,<br>사야 할 것만 남기는 15종</h1>
-    <p class="lede">이미 있는 건 체크만 풀면 됩니다. 처음 열면 15종 전부 담긴 <b>301,450원</b> 상태에서 시작합니다.</p>
+    <h1>이사 첫날,<br>사야 할 것만 남기는 4세트</h1>
+    <p class="lede">집에 들어가서 부딪히는 순서가 다릅니다. 상황에 맞는 세트 하나를 고르고, 이미 있는 건 체크만 풀면 됩니다. 네 세트 모두 <b>로켓배송 1만~4만 원대</b>입니다.</p>
   </section>
 
-  <div class="scenario" role="tablist" aria-label="입주 상황 선택">
-    <button type="button" role="tab" id="tab-a" aria-selected="true" data-sc="a">전세·월세 입주 첫날<span>15종 · 301,450원</span></button>
-    <button type="button" role="tab" id="tab-b" aria-selected="false" data-sc="b">겨울 자취 시작<span>12종 · 239,790원</span></button>
+  <div class="scenario" role="tablist" aria-label="세트 선택">
+    <button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="set-a" data-set="A"><b>A. 한파·결로</b><span>5종 · 104,670원</span></button>
+    <button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="set-b" data-set="B"><b>B. 욕실·냄새</b><span>4종 · 78,750원</span></button>
+    <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="set-c" data-set="C"><b>C. 입주청소</b><span>5종 · 95,210원</span></button>
+    <button type="button" role="tab" id="tab-d" aria-selected="false" aria-controls="set-d" data-set="D"><b>D. 수납·정리</b><span>5종 · 99,920원</span></button>
   </div>
-  <p class="scnote" id="scnote">전세·월세 어느 쪽이든 집이 비어 있다면 그대로 15종입니다. 입주청소를 맡겨도 아래 4가지는 남습니다.</p>
+  <p class="scnote" id="scnote">A. 한파·결로 5종 — 창문과 문틈으로 새는 바람, 창틀에 맺히는 물부터 막는 세트입니다.</p>
 
   <div class="bar">
-    <span class="barc">선택 <b id="cnt">15</b>종</span>
-    <span class="bar-total"><b id="tot">301,450</b><span>원</span></span>
+    <span class="barc"><b id="cnt">5</b>종</span>
+    <span class="bar-total"><b id="tot">104,670</b><span>원</span></span>
     <span class="bar-act">
       <button type="button" id="allOn">전체</button>
       <button type="button" id="allOff">해제</button>
@@ -237,45 +318,22 @@
   <p class="sr-only" id="live" aria-live="polite"></p>
 
   <main class="zones">
-    <section class="zone" aria-labelledby="z-mat">
+    <section class="zone" id="set-a" data-set="A" aria-labelledby="z-a">
       <div class="zone-h">
         <div>
-          <h2 id="z-mat">현관·창문</h2>
-          <p>문을 열고 들어와서 가장 먼저 부딪히는 곳</p>
+          <h2 id="z-a"><span class="cd">A.</span>한파·결로</h2>
+          <p>문틈·창틀·커튼·습기·줄눈</p>
         </div>
-        <span class="zsum" data-zone="현관·창문">4종 · 78,100원</span>
+        <span class="zsum" data-zone="A">5종 · 104,670원</span>
       </div>
-      <article class="item" data-key="mat" data-price="11780">
+      <article class="item" data-key="wind" data-price="11650" data-set="A">
         <label class="pick">
-          <input type="checkbox" checked data-key="mat" aria-label="코멧 홈 미끄럼방지 쿠션 코일 현관 매트 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="wind" aria-label="코멧 국내생산 사계절 우레탄 문풍지 3M 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
             <span class="no">1</span>
-            <h3 class="nm">코멧 홈 미끄럼방지 쿠션 코일 현관 매트</h3>
-          </div>
-          <p class="spec">그레이 + 블랙, 1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">이삿짐센터가 지나간 자국과 흙이 첫날 다 들어옵니다. 문 앞 한 장이면 현관 청소가 절반으로 줄어듭니다.</p>
-          <div class="row">
-            <span class="pr"><b>11,780</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jrp6GxXKA8" target="_blank" rel="noopener sponsored"
-               data-intent="cp_mat" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="item" data-key="wind" data-price="11650">
-        <label class="pick">
-          <input type="checkbox" checked data-key="wind" aria-label="코멧 국내생산 사계절 우레탄 문풍지 3M 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
-        </label>
-        <div class="body">
-          <div class="head">
-            <span class="no">2</span>
             <h3 class="nm">코멧 국내생산 사계절 우레탄 문풍지 3M</h3>
           </div>
           <p class="spec">10개입 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
@@ -287,17 +345,15 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="bubble" data-price="18770">
+      <article class="item" data-key="bubble" data-price="18770" data-set="A">
         <label class="pick">
-          <input type="checkbox" checked data-key="bubble" aria-label="탐사 국내생산 3중 단열뽁뽁이 에어캡 무지 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="bubble" aria-label="탐사 국내생산 3중 단열뽁뽁이 에어캡 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
-            <span class="no">3</span>
-            <h3 class="nm">탐사 국내생산 3중 단열뽁뽁이 에어캡 무지</h3>
+            <span class="no">2</span>
+            <h3 class="nm">탐사 국내생산 3중 단열뽁뽁이 에어캡</h3>
           </div>
           <p class="spec">2개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
           <p class="why">유리창 한 장이 방 온도를 바꿉니다. 겨울에 들어가는 집이라면 커튼보다 뽁뽁이를 먼저 붙이게 됩니다.</p>
@@ -308,19 +364,17 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="curtain" data-price="35900">
+      <article class="item" data-key="curtain" data-price="35900" data-set="A">
         <label class="pick">
           <input type="checkbox" checked data-key="curtain" aria-label="사라하우스 99.99% 빛차단 암막커튼 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
-            <span class="no">4</span>
+            <span class="no">3</span>
             <h3 class="nm">사라하우스 99.99% 빛차단 암막커튼</h3>
           </div>
-          <p class="spec">1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="spec">1개 · 창 크기 선택 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
           <p class="why">이사 첫날 밤, 창밖에서 실내가 그대로 보입니다. 암막 한 장이면 잠자리부터 해결됩니다.</p>
           <div class="row">
             <span class="pr"><b>35,900</b>원</span>
@@ -329,21 +383,57 @@
           </div>
         </div>
       </article>
+      <article class="item" data-key="dehum" data-price="23500" data-set="A">
+        <label class="pick">
+          <input type="checkbox" checked data-key="dehum" aria-label="물먹는하마 옷장용 습기제거제 300g 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">4</span>
+            <h3 class="nm">물먹는하마 옷장용 습기제거제 300g</h3>
+          </div>
+          <p class="spec">16개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">이삿짐을 옷장에 넣어 둔 첫 주에 습기가 찹니다. 전기도 쓰지 않고 물이 차면 버리면 됩니다.</p>
+          <div class="row">
+            <span class="pr"><b>23,500</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jp9C6zp3OC" target="_blank" rel="noopener sponsored"
+               data-intent="cp_dehum" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="mold" data-price="14850" data-set="A">
+        <label class="pick">
+          <input type="checkbox" checked data-key="mold" aria-label="스웰데이 곰팡이제거제 고농축 젤타입 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">5</span>
+            <h3 class="nm">스웰데이 곰팡이제거제 고농축 젤타입</h3>
+          </div>
+          <p class="spec">250ml × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">입주청소를 맡겨도 욕실 실리콘과 창틀 줄눈의 검은 자국은 남습니다. 젤이라 흘러내리지 않아 바르고 두면 됩니다.</p>
+          <div class="row">
+            <span class="pr"><b>14,850</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jp9M6GEfeK" target="_blank" rel="noopener sponsored"
+               data-intent="cp_mold" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
     </section>
-    <section class="zone" aria-labelledby="z-drain">
+    <section class="zone" id="set-b" data-set="B" aria-labelledby="z-b" hidden>
       <div class="zone-h">
         <div>
-          <h2 id="z-drain">욕실·배수구</h2>
-          <p>이사 첫 주에 냄새와 물때가 먼저 오는 곳</p>
+          <h2 id="z-b"><span class="cd">B.</span>욕실·냄새</h2>
+          <p>배수구·줄눈·욕실화</p>
         </div>
-        <span class="zsum" data-zone="욕실·배수구">4종 · 74,810원</span>
+        <span class="zsum" data-zone="B">4종 · 78,750원</span>
       </div>
-      <article class="item" data-key="drain" data-price="24900">
+      <article class="item" data-key="drain" data-price="24900" data-set="B">
         <label class="pick">
           <input type="checkbox" checked data-key="drain" aria-label="에어스케이프 끝판왕 하수구트랩 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
@@ -359,40 +449,55 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="seat" data-price="19960">
+      <article class="item" data-key="mold" data-price="14850" data-set="B">
         <label class="pick">
-          <input type="checkbox" checked data-key="seat" aria-label="바스템 무소음 하드 변기커버 CS-133 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="mold" aria-label="스웰데이 곰팡이제거제 고농축 젤타입 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
             <span class="no">2</span>
-            <h3 class="nm">바스템 무소음 하드 변기커버 CS-133</h3>
+            <h3 class="nm">스웰데이 곰팡이제거제 고농축 젤타입</h3>
           </div>
-          <p class="spec">1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">남이 쓰던 변기 시트를 그대로 쓰기는 그렇습니다. 커버만 바꿔도 욕실이 새집이 됩니다.</p>
+          <p class="spec">250ml × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">욕실 실리콘과 창틀 줄눈의 검은 자국은 청소로 지워지지 않습니다. 젤을 바르고 두었다가 닦으면 됩니다.</p>
           <div class="row">
-            <span class="pr"><b>19,960</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jrpOU2TGlE" target="_blank" rel="noopener sponsored"
-               data-intent="cp_seat" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <span class="pr"><b>14,850</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jp9M6GEfeK" target="_blank" rel="noopener sponsored"
+               data-intent="cp_mold" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           </div>
         </div>
       </article>
-      <article class="item" data-key="slipper" data-price="15100">
+      <article class="item" data-key="cleaner" data-price="23900" data-set="B">
         <label class="pick">
-          <input type="checkbox" checked data-key="slipper" aria-label="샤바스 부드러운 플랫 물빠짐 욕실화 2종세트 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="cleaner" aria-label="스카치브라이트 무세제 멜라민폼 매직클리너 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
             <span class="no">3</span>
+            <h3 class="nm">스카치브라이트 무세제 멜라민폼 매직클리너</h3>
+          </div>
+          <p class="spec">40매 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">욕실 수전·타일 물때와 세면대 자국은 물만 묻혀 문지르면 정리됩니다. 40매라 이사 마무리 한 달은 버팁니다.</p>
+          <div class="row">
+            <span class="pr"><b>23,900</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jp9BxmyHPU" target="_blank" rel="noopener sponsored"
+               data-intent="cp_cleaner" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="slipper" data-price="15100" data-set="B">
+        <label class="pick">
+          <input type="checkbox" checked data-key="slipper" aria-label="샤바스 부드러운 플랫 물빠짐 욕실화 2종세트 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">4</span>
             <h3 class="nm">샤바스 부드러운 플랫 물빠짐 욕실화 2종세트</h3>
           </div>
-          <p class="spec">차콜, 딥그린, 1세트 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="spec">1세트 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
           <p class="why">욕실 바닥은 첫날 물이 제일 많이 튑니다. 물이 빠지는 욕실화 한 켤레가 미끄럼 사고도 줄여 줍니다.</p>
           <div class="row">
             <span class="pr"><b>15,100</b>원</span>
@@ -401,88 +506,23 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="mold" data-price="14850">
-        <label class="pick">
-          <input type="checkbox" checked data-key="mold" aria-label="스웰데이 곰팡이제거제 고농축 젤타입 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
-        </label>
-        <div class="body">
-          <div class="head">
-            <span class="no">4</span>
-            <h3 class="nm">스웰데이 곰팡이제거제 고농축 젤타입</h3>
-          </div>
-          <p class="spec">250ml × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">입주청소를 맡겨도 욕실 실리콘과 창틀 줄눈의 검은 자국은 남습니다. 젤이라 흘러내리지 않아 바르고 두면 됩니다.</p>
-          <div class="row">
-            <span class="pr"><b>14,850</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jp9M6GEfeK" target="_blank" rel="noopener sponsored"
-               data-intent="cp_mold" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
     </section>
-    <section class="zone" aria-labelledby="z-dish">
+    <section class="zone" id="set-c" data-set="C" aria-labelledby="z-c" hidden>
       <div class="zone-h">
         <div>
-          <h2 id="z-dish">주방·청소</h2>
-          <p>설거지와 빨래, 바닥까지 한 번에 도는 곳</p>
+          <h2 id="z-c"><span class="cd">C.</span>입주청소</h2>
+          <p>청소도구·세제·줄눈</p>
         </div>
-        <span class="zsum" data-zone="주방·청소">4종 · 80,360원</span>
+        <span class="zsum" data-zone="C">5종 · 95,210원</span>
       </div>
-      <article class="item" data-key="dish" data-price="16150">
+      <article class="item" data-key="cleaner" data-price="23900" data-set="C">
         <label class="pick">
-          <input type="checkbox" checked data-key="dish" aria-label="살림백서 구연산 담은 주방세제 레몬향 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="cleaner" aria-label="스카치브라이트 무세제 멜라민폼 매직클리너 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
             <span class="no">1</span>
-            <h3 class="nm">살림백서 구연산 담은 주방세제 레몬향</h3>
-          </div>
-          <p class="spec">4L × 2개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">이삿날 첫 설거지는 그릇이 산더미입니다. 4L 두 통이면 석 달은 삽니다.</p>
-          <div class="row">
-            <span class="pr"><b>16,150</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jrpV0Wj68y" target="_blank" rel="noopener sponsored"
-               data-intent="cp_dish" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="item" data-key="laundry" data-price="24650">
-        <label class="pick">
-          <input type="checkbox" checked data-key="laundry" aria-label="액츠 퍼펙트 실내건조 액상세제 일반용 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
-        </label>
-        <div class="body">
-          <div class="head">
-            <span class="no">2</span>
-            <h3 class="nm">액츠 퍼펙트 실내건조 액상세제 일반용</h3>
-          </div>
-          <p class="spec">2.7L × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">이삿날 옷은 땀과 먼지로 범벅입니다. 실내건조용이라 베란다가 없어도 됩니다.</p>
-          <div class="row">
-            <span class="pr"><b>24,650</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jrpTLO6zGm" target="_blank" rel="noopener sponsored"
-               data-intent="cp_laundry" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="item" data-key="cleaner" data-price="23900">
-        <label class="pick">
-          <input type="checkbox" checked data-key="cleaner" aria-label="스카치브라이트 무세제 멜라민폼 매직클리너 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
-        </label>
-        <div class="body">
-          <div class="head">
-            <span class="no">3</span>
             <h3 class="nm">스카치브라이트 무세제 멜라민폼 매직클리너</h3>
           </div>
           <p class="spec">40매 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
@@ -494,16 +534,14 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="mop" data-price="15660">
+      <article class="item" data-key="mop" data-price="15660" data-set="C">
         <label class="pick">
           <input type="checkbox" checked data-key="mop" aria-label="코멧 다용도 밀대걸레 + 극세사 걸레 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
-            <span class="no">4</span>
+            <span class="no">2</span>
             <h3 class="nm">코멧 다용도 밀대걸레 + 극세사 걸레</h3>
           </div>
           <p class="spec">3개입, 1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
@@ -515,46 +553,80 @@
           </div>
         </div>
       </article>
+      <article class="item" data-key="dish" data-price="16150" data-set="C">
+        <label class="pick">
+          <input type="checkbox" checked data-key="dish" aria-label="살림백서 구연산 담은 주방세제 레몬향 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">3</span>
+            <h3 class="nm">살림백서 구연산 담은 주방세제 레몬향</h3>
+          </div>
+          <p class="spec">4L × 2개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">이삿날 첫 설거지는 그릇이 산더미입니다. 4L 두 통이면 석 달은 삽니다.</p>
+          <div class="row">
+            <span class="pr"><b>16,150</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jrpV0Wj68y" target="_blank" rel="noopener sponsored"
+               data-intent="cp_dish" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="laundry" data-price="24650" data-set="C">
+        <label class="pick">
+          <input type="checkbox" checked data-key="laundry" aria-label="액츠 퍼펙트 실내건조 액상세제 일반용 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">4</span>
+            <h3 class="nm">액츠 퍼펙트 실내건조 액상세제 일반용</h3>
+          </div>
+          <p class="spec">2.7L × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">이삿날 옷은 땀과 먼지로 범벅입니다. 실내건조용이라 베란다가 없어도 됩니다.</p>
+          <div class="row">
+            <span class="pr"><b>24,650</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jrpTLO6zGm" target="_blank" rel="noopener sponsored"
+               data-intent="cp_laundry" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="mold" data-price="14850" data-set="C">
+        <label class="pick">
+          <input type="checkbox" checked data-key="mold" aria-label="스웰데이 곰팡이제거제 고농축 젤타입 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">5</span>
+            <h3 class="nm">스웰데이 곰팡이제거제 고농축 젤타입</h3>
+          </div>
+          <p class="spec">250ml × 3개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">청소가 끝난 뒤에도 욕실 줄눈은 따로 봐야 합니다. 젤 타입이라 흘러내리지 않습니다.</p>
+          <div class="row">
+            <span class="pr"><b>14,850</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jp9M6GEfeK" target="_blank" rel="noopener sponsored"
+               data-intent="cp_mold" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
     </section>
-    <section class="zone" aria-labelledby="z-multi">
+    <section class="zone" id="set-d" data-set="D" aria-labelledby="z-d" hidden>
       <div class="zone-h">
         <div>
-          <h2 id="z-multi">전기·수납</h2>
-          <p>콘센트와 옷, 빨래를 붙잡는 곳</p>
+          <h2 id="z-d"><span class="cd">D.</span>수납·정리</h2>
+          <p>옷걸이·건조대·멀티탭·매트</p>
         </div>
-        <span class="zsum" data-zone="전기·수납">3종 · 68,180원</span>
+        <span class="zsum" data-zone="D">5종 · 99,920원</span>
       </div>
-      <article class="item" data-key="multi" data-price="18300">
+      <article class="item" data-key="hanger" data-price="24990" data-set="D">
         <label class="pick">
-          <input type="checkbox" checked data-key="multi" aria-label="번개표 절전형 뉴개별스위치 멀티탭 5구 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <input type="checkbox" checked data-key="hanger" aria-label="코멧 홈 어깨 뿔 방지 논슬립 옷걸이 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
             <span class="no">1</span>
-            <h3 class="nm">번개표 절전형 뉴개별스위치 멀티탭 5구</h3>
-          </div>
-          <p class="spec">1.5m, 화이트, 1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
-          <p class="why">이사 첫날 콘센트가 모자랍니다. 개별 스위치 5구 하나면 냉장고·TV·공유기가 한 번에 들어갑니다.</p>
-          <div class="row">
-            <span class="pr"><b>18,300</b>원</span>
-            <a class="cta" href="https://link.coupang.com/a/jrpJhW5IOW" target="_blank" rel="noopener sponsored"
-               data-intent="cp_multi" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="item" data-key="hanger" data-price="24990">
-        <label class="pick">
-          <input type="checkbox" checked data-key="hanger" aria-label="코멧 홈 어깨 뿔 방지 논슬립 옷걸이 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
-        </label>
-        <div class="body">
-          <div class="head">
-            <span class="no">2</span>
             <h3 class="nm">코멧 홈 어깨 뿔 방지 논슬립 옷걸이</h3>
           </div>
           <p class="spec">화이트, 50개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
@@ -566,16 +638,14 @@
           </div>
         </div>
       </article>
-      <article class="item" data-key="rack" data-price="24890">
+      <article class="item" data-key="rack" data-price="24890" data-set="D">
         <label class="pick">
           <input type="checkbox" checked data-key="rack" aria-label="코멧 이동접이식 빨래건조대 특대형 장바구니에 담기">
-          <span class="box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
-          </span>
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
         </label>
         <div class="body">
           <div class="head">
-            <span class="no">3</span>
+            <span class="no">2</span>
             <h3 class="nm">코멧 이동접이식 빨래건조대 특대형</h3>
           </div>
           <p class="spec">혼합색상, 1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
@@ -587,13 +657,96 @@
           </div>
         </div>
       </article>
+      <article class="item" data-key="multi" data-price="18300" data-set="D">
+        <label class="pick">
+          <input type="checkbox" checked data-key="multi" aria-label="번개표 절전형 뉴개별스위치 멀티탭 5구 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">3</span>
+            <h3 class="nm">번개표 절전형 뉴개별스위치 멀티탭 5구</h3>
+          </div>
+          <p class="spec">1.5m, 화이트 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">이사 첫날 콘센트가 모자랍니다. 개별 스위치 5구 하나면 냉장고·TV·공유기가 한 번에 들어갑니다.</p>
+          <div class="row">
+            <span class="pr"><b>18,300</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jrpJhW5IOW" target="_blank" rel="noopener sponsored"
+               data-intent="cp_multi" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="mat" data-price="11780" data-set="D">
+        <label class="pick">
+          <input type="checkbox" checked data-key="mat" aria-label="코멧 홈 미끄럼방지 쿠션 코일 현관 매트 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">4</span>
+            <h3 class="nm">코멧 홈 미끄럼방지 쿠션 코일 현관 매트</h3>
+          </div>
+          <p class="spec">그레이 + 블랙, 1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">이삿짐센터가 지나간 자국과 흙이 첫날 다 들어옵니다. 문 앞 한 장이면 현관 청소가 절반으로 줄어듭니다.</p>
+          <div class="row">
+            <span class="pr"><b>11,780</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jrp6GxXKA8" target="_blank" rel="noopener sponsored"
+               data-intent="cp_mat" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="item" data-key="seat" data-price="19960" data-set="D">
+        <label class="pick">
+          <input type="checkbox" checked data-key="seat" aria-label="바스템 무소음 하드 변기커버 CS-133 장바구니에 담기">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+        </label>
+        <div class="body">
+          <div class="head">
+            <span class="no">5</span>
+            <h3 class="nm">바스템 무소음 하드 변기커버 CS-133</h3>
+          </div>
+          <p class="spec">1개 <span class="rocket"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.8 1.9 4.3 4.6 4.3 7.6 0 1.6-.4 3-1.2 4.3H8.9A9.6 9.6 0 0 1 7.7 10.6C7.7 7.6 9.2 4.9 12 3Z"/><path d="M8.9 14.9 6.7 17l.7 2.3 2.2-1.2M15.1 14.9 17.3 17l-.7 2.3-2.2-1.2"/><circle cx="12" cy="9.4" r="1.5"/></svg>로켓배송</span></p>
+          <p class="why">남이 쓰던 변기 시트를 그대로 쓰기는 그렇습니다. 커버만 바꿔도 욕실이 새집이 됩니다.</p>
+          <div class="row">
+            <span class="pr"><b>19,960</b>원</span>
+            <a class="cta" href="https://link.coupang.com/a/jrpOU2TGlE" target="_blank" rel="noopener sponsored"
+               data-intent="cp_seat" data-partner="coupang">쿠팡에서 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
-  <section class="sum" aria-labelledby="sumh">
-    <p class="sum-h" id="sumh">지금 장바구니</p>
-    <p class="sum-v"><b id="tot2">301,450</b><span>원 · <span id="cnt2">15</span>종</span></p>
-    <p class="sum-n">표기 가격은 2026년 12월 13일 쿠팡 판매가 기준입니다. 쿠폰·특가·재고에 따라 달라지고, 실제 결제 금액과 배송비는 쿠팡 상품 페이지에서 확인하세요. 같은 링크로 24시간 안에 다른 상품을 사도 수수료는 같습니다.</p>
+  <section class="sum">
+    <p class="sum-h" id="sumName">A. 한파·결로 세트 · 5종</p>
+    <p class="sum-v"><b id="tot2">104,670</b><span>원</span></p>
+    <p class="sum-n">세트는 서로 겹칩니다(곰팡이젤·매직클리너 등). 한 세트만 골라도 되고, 겹치는 상품은 하나만 사면 됩니다. 가격은 2026년 12월 쿠팡 판매가 기준이고 쿠폰·특가·재고에 따라 달라집니다.</p>
+  </section>
+
+  <section class="after3">
+    <h2>이사 끝나고 할 일 3개</h2>
+    <p class="lead">살림 장비와 별개로, 이사 후 30일 안에 돈이 걸리는 세 가지입니다. 각 항목을 눌러 확인 순서를 보세요.</p>
+    <ul>
+      <li><b>① 인터넷 이전설치인지 신규인지</b>출동비 3만 6천 원과 할인반환금 중 어느 쪽이 큰지 먼저 계산합니다. <a href="https://holyyomi.github.io/living-check/?focus=net&amp;src=moveinkit">인터넷 약정 확인</a></li>
+      <li><b>② 정수기·가전 렌탈 위약금</b>의무사용기간이 남았다면 철거비·등록비 환수까지 같이 봐야 합니다. <a href="https://holyyomi.github.io/living-check/?focus=rental&amp;src=moveinkit">렌탈 위약금 계산</a></li>
+      <li><b>③ 입주청소 견적</b>평당 단가와 별도 항목을 같은 기준으로 받아 비교합니다. <a href="https://holyyomi.github.io/living-check/?focus=clean&amp;src=moveinkit">입주청소 견적 확인</a></li>
+    </ul>
+  </section>
+
+  <section class="kw">
+    <h2 class="kw-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v9"/></svg> 골드박스 · 목록에 없는 물건</h2>
+    <p class="adline" role="note" style="margin:0 0 12px"><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <a class="gold" href="https://link.coupang.com/a/jsSY4jBEv6" target="_blank" rel="noopener sponsored" data-intent="goldbox" data-ev="goldbox_click" data-partner="coupang">
+      <span class="t"><b>쿠팡 골드박스 보기</b><span>쿠팡이 오늘 고른 특가 목록</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <div class="kwsearch">
+      <p class="se-h"><b>쿠팡에서 검색</b> — 여기 없는 물건은 검색어를 넣고 쿠팡에서 바로 찾으세요.</p>
+      <form class="seform" action="https://link.coupang.com/re/AFFSRP" method="get" target="_blank" rel="noopener sponsored" data-partner="coupang" data-ev="coupang_search">
+        <input type="hidden" name="lptag" value="AF2753763">
+        <input type="search" name="pageKey" placeholder="예: 이사박스, 커튼봉" aria-label="쿠팡에서 검색할 상품" required enterkeyhint="search">
+        <button type="submit" aria-label="쿠팡에서 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg></button>
+      </form>
+    </div>
+    <p class="kwfine">골드박스와 검색은 쿠팡 파트너스 링크로 연결됩니다. 이 페이지를 거쳐 쿠팡에서 구매하시면 일정액의 수수료를 제공받고, 결제 금액은 달라지지 않습니다.</p>
   </section>
 
   <section class="next">
@@ -605,7 +758,7 @@
 
   <p class="foot">
     <b>홀리템 모먼츠 · 이사 첫 장바구니</b><br>
-    이 페이지는 입주 첫날 실제로 손이 가는 순서로 15종을 골라 정리한 참고 목록이고, 상품 가격은 쿠팡이 정합니다. 링크를 통해 구매하면 일정액의 수수료를 받습니다. 상품명·옵션명에 적힌 구성과 수량은 2026년 12월 13일 상품 페이지 기준입니다.
+    이 페이지는 입주 첫날 실제로 손이 가는 순서로 네 세트 16종을 골라 정리한 참고 목록이고, 상품 가격은 쿠팡이 정합니다. 링크를 통해 구매하면 일정액의 수수료를 받습니다. 상품명·옵션명에 적힌 구성과 수량은 2026년 12월 14일 상품 페이지 기준이며, 쿠폰·특가·재고에 따라 달라질 수 있습니다.
   </p>
 </div>
 
@@ -614,76 +767,95 @@
 <script>
 (function(){
   "use strict";
-  var WINTER = ["wind", "bubble", "curtain", "mold", "drain", "seat", "slipper", "dish", "cleaner", "laundry", "mop", "multi"];
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('.pick input'));
-  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
-  var cnt = document.getElementById('cnt'), tot = document.getElementById('tot');
-  var cnt2 = document.getElementById('cnt2'), tot2 = document.getElementById('tot2');
-  var live = document.getElementById('live'), toast = document.getElementById('toast');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.scenario button'));
-  var note = document.getElementById('scnote');
+  var SET_ORDER = ["A","B","C","D"];
   var NOTE = {
-    a: "전세·월세 어느 쪽이든 집이 비어 있다면 그대로 15종입니다. 입주청소를 맡겨도 아래 4가지는 남습니다.",
-    b: "겨울에 첫 자취를 시작하면 난방 3종(뽁뽁이·문풍지·암막커튼)이 먼저입니다. 현관 매트·옷걸이·건조대는 다음 달로 미뤘습니다."
+    A: "A. 한파·결로 5종 — 창문과 문틈으로 새는 바람, 창틀에 맺히는 물부터 막는 세트입니다. 겨울에 입주한다면 이 세트가 첫날입니다.",
+    B: "B. 욕실·냄새 4종 — 이사 첫 주에 가장 먼저 올라오는 배수구 냄새를 원인부터 잡는 세트입니다.",
+    C: "C. 입주청소 5종 — 청소업체를 맡겨도 남는 스위치·문손잡이·줄눈·바닥을 첫날 한 번에 돌리는 세트입니다.",
+    D: "D. 수납·정리 5종 — 옷장과 콘센트, 빨래 자리처럼 이사 첫날 바로 부딪히는 수납 문제만 모았습니다.",
   };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.scenario button'));
+  var zones = Array.prototype.slice.call(document.querySelectorAll('.zone'));
+  var cnt = document.getElementById('cnt'), tot = document.getElementById('tot');
+  var tot2 = document.getElementById('tot2'), sumName = document.getElementById('sumName');
+  var note = document.getElementById('scnote');
+  var live = document.getElementById('live'), toast = document.getElementById('toast');
   var money = function(n){ return n.toLocaleString('ko-KR'); };
+  var cur = "A";
+
+  function activeZone(){ return document.querySelector('.zone[data-set="' + cur + '"]'); }
 
   function zoneUpdate(){
-    Array.prototype.forEach.call(document.querySelectorAll('.zone'), function(z){
+    zones.forEach(function(z){
       var on = z.querySelectorAll('.pick input:checked').length;
       var sum = 0;
       z.querySelectorAll('.item').forEach(function(it){
         if(it.querySelector('input').checked) sum += Number(it.dataset.price);
       });
-      var el = z.querySelector('.zsum');
-      el.textContent = on + '종 · ' + money(sum) + '원';
+      z.querySelector('.zsum').textContent = on + '종 · ' + money(sum) + '원';
     });
   }
 
   function update(silent){
+    var z = activeZone();
     var n = 0, s = 0;
-    boxes.forEach(function(b){
-      var it = b.closest('.item');
+    z.querySelectorAll('.item').forEach(function(it){
+      var b = it.querySelector('input');
       if(b.checked){ n++; s += Number(it.dataset.price); it.classList.remove('off'); }
       else { it.classList.add('off'); }
     });
-    cnt.textContent = n; tot.textContent = money(s);
-    cnt2.textContent = n; tot2.textContent = money(s);
+    cnt.textContent = n; tot.textContent = money(s); tot2.textContent = money(s);
+    sumName.textContent = cur + '. ' + ({"A":"한파·결로","B":"욕실·냄새","C":"입주청소","D":"수납·정리"})[cur] + ' 세트 · ' + z.querySelectorAll('.item').length + '종';
     zoneUpdate();
-    if(!silent) live.textContent = n + '종, 합계 ' + money(s) + '원';
+    if(!silent) live.textContent = cur + ' 세트 ' + n + '종, 합계 ' + money(s) + '원';
   }
 
-  boxes.forEach(function(b){
+  function setTab(k, silent){
+    cur = k;
+    tabs.forEach(function(t){
+      var on = t.dataset.set === k;
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    zones.forEach(function(z){ if(z.dataset.set === k) z.removeAttribute('hidden'); else z.setAttribute('hidden',''); });
+    note.textContent = NOTE[k];
+    update(silent);
+    if(!silent && window.gtag) gtag('event', 'kit_set_view', {src: window.__CTA_SRC || 'direct', app: 'move-in-kit', set: k});
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ setTab(t.dataset.set); });
+  });
+
+  document.querySelectorAll('.pick input').forEach(function(b){
     b.addEventListener('change', function(){
       update(false);
       if(window.gtag) gtag('event', 'kit_toggle', {
-        src: window.__CTA_SRC || 'direct', app: 'move-in-kit',
+        src: window.__CTA_SRC || 'direct', app: 'move-in-kit', set: cur,
         key: b.dataset.key, on: b.checked, items: Number(cnt.textContent), total: Number(tot.textContent.replace(/,/g,''))
       });
     });
   });
 
-  function setScenario(k){
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.sc === k)); });
-    note.textContent = NOTE[k];
-    boxes.forEach(function(b){
-      b.checked = (k === 'a') ? true : WINTER.indexOf(b.dataset.key) !== -1;
-    });
-    update(false);
-    if(window.gtag) gtag('event', 'kit_scenario', {src: window.__CTA_SRC || 'direct', app: 'move-in-kit', scenario: k});
-  }
-  tabs.forEach(function(t){ t.addEventListener('click', function(){ setScenario(t.dataset.sc); }); });
-
   document.getElementById('allOn').addEventListener('click', function(){
-    boxes.forEach(function(b){ b.checked = true; }); update(false);
+    activeZone().querySelectorAll('.pick input').forEach(function(b){ b.checked = true; }); update(false);
   });
   document.getElementById('allOff').addEventListener('click', function(){
-    boxes.forEach(function(b){ b.checked = false; }); update(false);
-    toast.textContent = '전부 해제했습니다. 우리 집에 없는 것만 다시 체크하세요.';
+    activeZone().querySelectorAll('.pick input').forEach(function(b){ b.checked = false; }); update(false);
+    toast.textContent = '이 세트에서 우리 집에 없는 것만 다시 체크하세요.';
     toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); }, 2400);
   });
 
-  update(true);
+  /* 진입 경로: ?set=B 또는 #set-b → 해당 세트 탭으로 */
+  var init = "A";
+  try{
+    var q = new URLSearchParams(location.search).get("set");
+    var h = (location.hash || "").replace("#set-", "").toUpperCase();
+    if(q && SET_ORDER.indexOf(q.toUpperCase()) !== -1) init = q.toUpperCase();
+    else if(h && SET_ORDER.indexOf(h) !== -1) init = h;
+  }catch(e){}
+  setTab(init, true);
+  if(window.gtag) gtag('event', 'kit_set_view', {src: window.__CTA_SRC || 'direct', app: 'move-in-kit', set: init});
 })();
 </script>
 </body>
