@@ -48,6 +48,17 @@
       el = el.parentNode;
     }
   }, true);
+  /* 보조 이벤트 계측 — data-ev 에 적힌 이름으로 전송 (goldbox_click · coupang_search) */
+  document.addEventListener("click", function(ev){
+    var el = ev.target;
+    while(el && el !== document){
+      if(el.getAttribute){
+        var k = el.getAttribute("data-ev");
+        if(k){ gtag("event", k, {src: window.__CTA_SRC || "direct", app: window.__CTA_APP, set: (window.__KIT_SET || "A")}); return; }
+      }
+      el = el.parentNode;
+    }
+  }, true);
 })();
 </script>
 
@@ -812,6 +823,7 @@
 
   function setTab(k, silent){
     cur = k;
+    window.__KIT_SET = k;
     tabs.forEach(function(t){
       var on = t.dataset.set === k;
       t.setAttribute('aria-selected', String(on));
