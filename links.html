@@ -31,20 +31,56 @@
   gtag("js", new Date());
   gtag("config", "G-S65TFCQT4G", {page_title: document.title, page_location: location.href});
   gtag("set", {user_properties: {entry_src: window.__CTA_SRC}});
+
+  function isCp(href){ return /^https?:\/\/link\.coupang\.com\//.test(href || ""); }
+  function subIdOf(href){
+    try{ return new URL(href, location.href).searchParams.get("subId") || ""; }catch(e){ return ""; }
+  }
+  /* 클릭 계측
+     · data-ev가 붙은 요소는 그 이벤트만 보냅니다(cta_click 중복 발화 제거).
+     · 그 밖의 data-intent 요소는 cta_click(partner·sub_id 포함)을 보냅니다.
+     · 쿠팡 링크 클릭은 전용 coupang_click(partner·sub_id·src·intent)으로도 함께 보냅니다. */
   document.addEventListener("click", function(ev){
     var el = ev.target;
-    while(el && el !== document){
-      if(el.getAttribute){
-        var intent = el.getAttribute("data-intent");
-        if(intent){
-          var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
-          gtag("event", "cta_click", {src: window.__CTA_SRC || "direct", intent: intent, app: window.__CTA_APP, cta_text: label});
-          return;
+    if(el && el.nodeType !== 1) el = el.parentNode;
+    while(el && el !== document && el.nodeType === 1){
+      if(el.tagName === "FORM"){ return; }
+      var evName = el.getAttribute("data-ev");
+      var intent = el.getAttribute("data-intent");
+      var partner = el.getAttribute("data-partner") || "";
+      var a = (el.tagName === "A" && el.getAttribute("href")) ? el : null;
+      var href = a ? a.getAttribute("href") : "";
+      var cp = a ? (partner === "coupang" || isCp(href)) : false;
+      if(evName || intent || cp){
+        var sid = a ? subIdOf(a.href) : "";
+        var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        var base = {src: window.__CTA_SRC || "direct", intent: intent || evName || "coupang_link", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none", partner: cp ? "coupang" : partner, sub_id: sid};
+        if(evName){
+          gtag("event", evName, base);
+        } else {
+          base.cta_text = label;
+          gtag("event", "cta_click", base);
         }
+        if(cp){
+          gtag("event", "coupang_click", {src: base.src, app: base.app, focus: base.focus, intent: base.intent, partner: "coupang", sub_id: sid, cta_text: label});
+        }
+        return;
       }
       el = el.parentNode;
     }
   }, true);
+
+  /* 유입 src(인스타·스레드 등)를 내부 앱 링크에도 그대로 전달합니다. */
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h = a.getAttribute("href") || "";
+    if(!(h.indexOf("move-in-kit.html") === 0 || h.indexOf("https://holyyomi.github.io/") === 0)) return;
+    try{
+      var u = new URL(h, location.href);
+      var src = window.__CTA_SRC || "direct";
+      if(src && src !== "direct") u.searchParams.set("src", src);
+      a.setAttribute("href", u.href);
+    }catch(e){}
+  });
 })();
 </script>
 
@@ -114,6 +150,16 @@
 
   .note{margin:10px 0 0;font-size:11.4px;color:var(--ink-3);line-height:1.6}
 
+  /* 이번 주 핵심 살림템 3 — 1탭 직링크 */
+  .pick{display:flex;flex-direction:column;gap:2px;padding:13px 14px;margin:0 0 9px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+    box-shadow:var(--shadow-soft)}
+  .pick:active{background:var(--paper-2)}
+  .pick .pk{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.05em}
+  .pick b{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .pick .pw{font-size:12.4px;color:var(--ink-2);line-height:1.55}
+  .pick .pg{margin-top:6px;font-size:12.5px;font-weight:800;color:var(--green)}
+
   .foot{margin-top:26px;padding-top:15px;border-top:1px solid var(--line);font-size:11.2px;color:var(--ink-3);line-height:1.8}
   .foot b{color:var(--ink-2);font-weight:650}
   .foot a{color:var(--ink-3)}
@@ -134,29 +180,51 @@
   <section class="hero">
     <p class="kicker">이사 · 겨울 살림</p>
     <h1>계산기로 먼저 재고,<br>장바구니는 그다음</h1>
-    <p class="lede">이사 견적·렌탈 위약금·인터넷 약정처럼 <b>금액이 크게 갈리는 곳</b>부터 계산하고, 첫날 필요한 것만 세트로 묶었습니다. 아래 네 세트는 전부 로켓배송 1만~4만 원대입니다.</p>
+    <p class="lede">이사 견적·렌탈 위약금·인터넷 약정처럼 <b>금액이 크게 갈리는 곳</b>부터 계산하고, 첫날 필요한 것만 세트로 묶었습니다. 아래 네 세트는 전부 로켓배송 상품입니다.</p>
+  </section>
+
+  <section class="sec" id="picks">
+    <div class="sec-h"><h2>이번 주 핵심 살림템 3</h2><span>쿠팡 바로가기</span></div>
+    <a class="pick" href="https://link.coupang.com/a/jtfy0mxvgW?subId=hub-a" target="_blank" rel="noopener sponsored" data-intent="hub_pick_a" data-partner="coupang">
+      <span class="pk">겨울 아침 외출</span>
+      <b>일상치트 자동차 성에방지커버 3면 일체형</b>
+      <span class="pw">앞유리와 옆유리 성에를 긁는 대신 덮어 두는 3면 커버. 아침 준비 시간을 줄입니다.</span>
+      <span class="pg">쿠팡에서 보기 →</span>
+    </a>
+    <a class="pick" href="https://link.coupang.com/a/jp9ONH1TvU?subId=hub-b" target="_blank" rel="noopener sponsored" data-intent="hub_pick_b" data-partner="coupang">
+      <span class="pk">창문 한파</span>
+      <b>코멧 국내생산 사계절 우레탄 문풍지 3M, 10개</b>
+      <span class="pw">창문 틈으로 새는 겨울 바람을 막는 우레탄 문풍지. 3m 열 개라 창문 몇 곳은 그날 붙입니다.</span>
+      <span class="pg">쿠팡에서 보기 →</span>
+    </a>
+    <a class="pick" href="https://link.coupang.com/a/jp9zr3wgkC?subId=hub-c" target="_blank" rel="noopener sponsored" data-intent="hub_pick_c" data-partner="coupang">
+      <span class="pk">욕실 냄새</span>
+      <b>에어스케이프 끝판왕 하수구트랩</b>
+      <span class="pw">겨울 난방에 트랩 물이 마르면 냄새가 올라옵니다. 물은 내려가고 냄새와 벌레는 막는 트랩입니다.</span>
+      <span class="pg">쿠팡에서 보기 →</span>
+    </a>
   </section>
 
   <section class="sec">
     <div class="sec-h"><h2>이사 첫날 장바구니</h2><span>4세트</span></div>
-    <a class="row" href="move-in-kit.html?set=A" data-intent="hub_set_A">
+    <a class="row" href="move-in-kit.html?set=A&src=links" data-intent="hub_set_A">
       <span class="bd">A</span>
-      <span class="tx"><b>한파·결로 5종</b><small>104,670원 · 문틈·창틀·습기·줄눈</small></span>
+      <span class="tx"><b>한파·결로 5종</b><small>문틈·창틀·습기·줄눈</small></span>
       <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="row" href="move-in-kit.html?set=B" data-intent="hub_set_B">
+    <a class="row" href="move-in-kit.html?set=B&src=links" data-intent="hub_set_B">
       <span class="bd">B</span>
-      <span class="tx"><b>욕실·냄새 4종</b><small>78,750원 · 배수구·줄눈·욕실화</small></span>
+      <span class="tx"><b>욕실·냄새 4종</b><small>배수구·줄눈·욕실화</small></span>
       <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="row" href="move-in-kit.html?set=C" data-intent="hub_set_C">
+    <a class="row" href="move-in-kit.html?set=C&src=links" data-intent="hub_set_C">
       <span class="bd">C</span>
-      <span class="tx"><b>입주청소 5종</b><small>95,210원 · 청소도구·세제·줄눈</small></span>
+      <span class="tx"><b>입주청소 5종</b><small>청소도구·세제·줄눈</small></span>
       <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="row" href="move-in-kit.html?set=D" data-intent="hub_set_D">
+    <a class="row" href="move-in-kit.html?set=D&src=links" data-intent="hub_set_D">
       <span class="bd">D</span>
-      <span class="tx"><b>수납·정리 5종</b><small>91,920원 · 옷걸이·건조대·멀티탭·매트</small></span>
+      <span class="tx"><b>수납·정리 5종</b><small>옷걸이·건조대·멀티탭·매트</small></span>
       <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <p class="note">세트는 서로 겹칩니다(곰팡이젤·매직클리너 등). 하나만 골라도 되고, 이미 있는 건 체크를 풀면 합계가 그대로 빠집니다.</p>
@@ -210,7 +278,7 @@
 
   <p class="foot">
     <b>홀리템 모먼츠 · 링크 모음</b><br>
-    계산기와 진단은 공개 통계·약관을 정리한 참고 자료이고, 금액을 보장하지 않습니다. 장바구니 세트의 상품 가격은 쿠팡이 정하며 2026년 12월 판매가 기준입니다. 링크를 통해 구매하면 일정액의 수수료를 받고, 결제 금액은 달라지지 않습니다.
+    계산기와 진단은 공개 통계·약관을 정리한 참고 자료이고, 금액을 보장하지 않습니다. 장바구니 세트의 상품 가격과 할인은 쿠팡이 정하며 수시로 달라질 수 있습니다. 링크를 통해 구매하면 일정액의 수수료를 받고, 결제 금액은 달라지지 않습니다.
   </p>
 </div>
 </body>

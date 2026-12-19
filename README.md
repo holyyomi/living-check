@@ -91,3 +91,13 @@ var PARTNERS = {
 - 점수 반영 비중: KCB 개인신용평가체계 공시(일반대상) 상환이력 21%·부채수준 24%·신용거래기간 9%·신용거래형태 38%·비금융·마이데이터 8%, 조회기록 0%.
 
 수치는 참고값이며 확정 청구액이 아닙니다. 페이지 하단 '계산 기준 보기'에 출처를 함께 표기합니다.
+
+
+## 2026-12-19 · 1탭 직링크·첫 화면 CTA·subId 추적
+
+- **가격 표기 제거(12/19 사용자 원칙)**: 제휴 상품 카드·세트·`links.html`에서 원 단위 가격과 '최저가·1등·역대최저' 표현을 모두 뺐습니다. 가격·할인은 쿠팡 상품 페이지에서 확인하도록 안내 문구만 남겼습니다.
+- **`links.html`**: 상단에 "이번 주 핵심 살림템 3" 직접 쿠팡 링크 카드(`?subId=hub-a/b/c`)를 추가하고, 세트 4행 링크에 `&src=links`를 붙였습니다. 들어온 `?src=`(인스타·스레드 등)는 내부 앱 링크로 그대로 전달합니다.
+- **`living-check` 결과**: 결과 첫 화면에 1순위 추천 카드(`data-intent="top_pick"`)와 고정 하단 CTA바(`data-intent="sticky_1"`)를 배치했습니다. `cpBlock`을 `sumCard` 바로 뒤로, `kwBlock`을 `acts` 위로 옮겼습니다.
+- **`move-in-kit.html`**: 모든 쿠팡 링크에 `?subId=kit`, 골드박스 `?subId=goldbox-kit`, 검색폼 hidden `subId=search-kit`을 붙였습니다. 가격·합계 표시를 빼고 체크한 개수만 보여줍니다.
+- **subId**: `living-check` 상품 링크 `?subId=lc` · 골드박스 `?subId=goldbox-lc` · 검색 `subId=search-lc`.
+- **GA4**: `cta_click`에 `partner`·`sub_id`를 싣고, `data-ev`가 붙은 요소는 `cta_click`을 함께 보내지 않습니다(중복 발화 제거). 쿠팡 링크 클릭은 전용 `coupang_click`(`partner`·`sub_id`·`src`·`intent`)으로도 보냅니다. 검색폼은 submit에서 `coupang_search` + `coupang_click`을 보냅니다.

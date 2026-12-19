@@ -34,37 +34,55 @@
   gtag("js", new Date());
   gtag("config", "G-S65TFCQT4G", {page_title: document.title, page_location: location.href});
   gtag("set", {user_properties: {entry_src: window.__CTA_SRC}});
-  /* CTA 클릭 계측 — data-intent 를 가진 요소(버튼·링크)를 잡아 cta_click 전송 */
+
+  function isCp(href){ return /^https?:\/\/link\.coupang\.com\//.test(href || ""); }
+  function subIdOf(href){
+    try{ return new URL(href, location.href).searchParams.get("subId") || ""; }catch(e){ return ""; }
+  }
+  /* 클릭 계측
+     · data-ev(골드박스 등)가 붙은 요소는 그 이벤트만 보냅니다(cta_click 중복 발화 제거).
+     · 그 밖의 data-intent 요소는 cta_click(partner·sub_id 포함)을 보냅니다.
+     · 쿠팡 링크 클릭은 전용 coupang_click(partner·sub_id·src·intent)으로도 함께 보냅니다.
+     · 검색폼(/re/AFFSRP)은 submit 리스너에서 coupang_search + coupang_click을 보냅니다. */
   document.addEventListener("click", function(ev){
     var el = ev.target;
-    while(el && el !== document){
-      if(el.getAttribute){
-        var intent = el.getAttribute("data-intent");
-        if(intent){
-          var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
-          gtag("event", "cta_click", {
-            src: window.__CTA_SRC || "direct",
-            intent: intent,
-            app: window.__CTA_APP,
-            focus: window.__CTA_FOCUS || "none",
-            cta_text: label
-          });
-          return;
+    if(el && el.nodeType !== 1) el = el.parentNode;
+    while(el && el !== document && el.nodeType === 1){
+      if(el.tagName === "FORM"){ return; }
+      var evName = el.getAttribute("data-ev");
+      var intent = el.getAttribute("data-intent");
+      var partner = el.getAttribute("data-partner") || "";
+      var a = (el.tagName === "A" && el.getAttribute("href")) ? el : null;
+      var href = a ? a.getAttribute("href") : "";
+      var cp = a ? (partner === "coupang" || isCp(href)) : false;
+      if(evName || intent || cp){
+        var sid = a ? subIdOf(a.href) : "";
+        var label = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        var base = {src: window.__CTA_SRC || "direct", intent: intent || evName || "coupang_link", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none", partner: cp ? "coupang" : partner, sub_id: sid};
+        if(window.__KIT_SET) base.set = window.__KIT_SET;
+        if(evName){
+          gtag("event", evName, base);
+        } else {
+          base.cta_text = label;
+          gtag("event", "cta_click", base);
         }
+        if(cp){
+          gtag("event", "coupang_click", {src: base.src, app: base.app, focus: base.focus, intent: base.intent, partner: "coupang", sub_id: sid, cta_text: label});
+        }
+        return;
       }
       el = el.parentNode;
     }
   }, true);
-  /* 보조 이벤트 계측 — data-ev 에 적힌 이름으로 전송 (goldbox_click · coupang_search) */
-  document.addEventListener("click", function(ev){
-    var el = ev.target;
-    while(el && el !== document){
-      if(el.getAttribute){
-        var k = el.getAttribute("data-ev");
-        if(k){ gtag("event", k, {src: window.__CTA_SRC || "direct", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none"}); return; }
-      }
-      el = el.parentNode;
-    }
+  document.addEventListener("submit", function(ev){
+    var f = ev.target;
+    if(!f || f.tagName !== "FORM") return;
+    if(!isCp(f.getAttribute("action") || "")) return;
+    var si = f.querySelector('input[name="subId"]');
+    var sid = si ? si.value : "";
+    var base = {src: window.__CTA_SRC || "direct", app: window.__CTA_APP, focus: window.__CTA_FOCUS || "none", partner: "coupang", sub_id: sid};
+    gtag("event", "coupang_search", base);
+    gtag("event", "coupang_click", {src: base.src, app: base.app, focus: base.focus, intent: "coupang_search", partner: "coupang", sub_id: sid, cta_text: "쿠팡에서 검색"});
   }, true);
 })();
 </script>
@@ -374,6 +392,34 @@
     color:var(--ink-2);font-size:12.5px;line-height:1.65;word-break:keep-all}
   .focus-note b{color:var(--ink);font-weight:700}
 
+  /* 첫 화면 1순위 카드 · 고정 하단 CTA */
+  .res{padding-bottom:84px}
+  .top-pick{margin:0 0 14px;padding:13px 14px 11px;border-radius:16px;background:var(--card);
+    border:1px solid var(--line-2);box-shadow:var(--shadow-soft)}
+  .tp-k{margin:0 0 8px;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:.03em}
+  .tp-row{display:flex;align-items:center;gap:10px}
+  .tp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tp-tx b{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+  .tp-tx span{font-size:11.8px;color:var(--ink-3);line-height:1.45}
+  .tp-go{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;
+    background:var(--green);color:#F2FBF7;text-decoration:none;font-size:12.6px;font-weight:800;white-space:nowrap}
+  .tp-disc{margin:10px 0 0!important;padding:8px 10px!important;font-size:11.5px!important}
+  @media (prefers-color-scheme: dark){ .tp-go{color:#08120E} }
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;align-items:center;gap:9px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card);border-top:1px solid var(--line-2);
+    box-shadow:0 -12px 28px -20px rgba(12,40,32,.5);
+    text-decoration:none;color:var(--ink);
+  }
+  .sticky-cta .sc-lb{flex:none;font-size:11px;font-weight:700;border-radius:7px;padding:3px 7px;background:var(--green);color:#F2FBF7}
+  .sticky-cta .sc-tx{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta b{flex:none;font-size:13px;font-weight:800;color:var(--green);white-space:nowrap}
+  @media (min-width:760px){
+    .sticky-cta{max-width:600px;margin:0 auto;border:1px solid var(--line-2);border-bottom:0;border-radius:16px 16px 0 0}
+  }
+
   .fadein{animation:fade .3s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
@@ -421,23 +467,19 @@
       { key:"mold", tag:"곰팡이·줄눈", name:"스웰데이 곰팡이제거제 고농축 젤타입", spec:"250ml × 3개",
         why:"입주청소를 맡겨도 욕실 실리콘과 창틀 줄눈의 검은 자국은 그대로 남습니다. 액체처럼 흘러내리지 않는 젤이라 바르고 두었다가 닦으면 됩니다.",
         chips:["로켓배송","바르는 젤","250ml×3"],
-        price:"14,850원", note:"상품평 227 · 3개 기준",
-        url:"https://link.coupang.com/a/jp9M6GEfeK" },
+        url:"https://link.coupang.com/a/jp9M6GEfeK?subId=lc" },
       { key:"wind", tag:"문풍지", name:"코멧 국내생산 사계절 우레탄 문풍지 3M", spec:"10개입",
         why:"이사 온 집 창문에서 바람이 새면 첫 달 난방비가 먼저 올라갑니다. 3m짜리 열 개면 창문 몇 개는 그날 붙이고도 남습니다.",
         chips:["로켓배송","국내생산","3m×10"],
-        price:"11,650원", note:"정가 13,200원 · 11%",
-        url:"https://link.coupang.com/a/jp9ONH1TvU" },
+        url:"https://link.coupang.com/a/jp9ONH1TvU?subId=lc" },
       { key:"drain", tag:"배수구", name:"에어스케이프 끝판왕 하수구트랩", spec:"1개",
         why:"이사 첫 주에 가장 먼저 올라오는 게 배수구 냄새입니다. 트랩 하나 끼우면 물은 내려가고 냄새와 벌레는 막힙니다.",
         chips:["로켓배송","냄새 차단","트랩형"],
-        price:"24,900원", note:"정가 29,900원 · 16%",
-        url:"https://link.coupang.com/a/jp9zr3wgkC" },
+        url:"https://link.coupang.com/a/jp9zr3wgkC?subId=lc" },
       { key:"scrub", tag:"청소", name:"스카치브라이트 무세제 멜라민폼 매직클리너 40p", spec:"1개 · 40매",
         why:"입주청소 뒤에도 스위치, 문손잡이, 싱크대 자국은 남습니다. 물만 묻혀 쓰는 40매라 이사 마무리 한 달은 버팁니다.",
         chips:["로켓배송","무세제","40매"],
-        price:"23,900원", note:"정가 50,500원 · 52%",
-        url:"https://link.coupang.com/a/jp9BxmyHPU" }
+        url:"https://link.coupang.com/a/jp9BxmyHPU?subId=lc" }
     ]
   };
   var SHARE_URL = "https://holyyomi.github.io/living-check/";
@@ -453,29 +495,27 @@
       code: "B",
       nm: "욕실·냄새 4종 세트",
       lead: "이사 첫 주에 가장 먼저 올라오는 게 배수구 냄새입니다. 트랩·곰팡이·매직클리너·욕실화로 냄새의 원인과 손이 닿는 자리를 같이 잡습니다.",
-      total: 78750,
       items: [
-        {k:"drain",   nm:"에어스케이프 하수구트랩",           sp:"1개",       pr:24900, url:"https://link.coupang.com/a/jp9zr3wgkC"},
-        {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤",     sp:"250ml×3개", pr:14850, url:"https://link.coupang.com/a/jp9M6GEfeK"},
-        {k:"scrub",   nm:"스카치브라이트 무세제 매직클리너",   sp:"40매",      pr:23900, url:"https://link.coupang.com/a/jp9BxmyHPU"},
-        {k:"slipper", nm:"샤바스 물콸콸 물빠짐 욕실화",       sp:"2종 1세트", pr:15100, url:"https://link.coupang.com/a/jrqbCv7YuO"}
+        {k:"drain",   nm:"에어스케이프 하수구트랩",           sp:"1개", url:"https://link.coupang.com/a/jp9zr3wgkC?subId=lc"},
+        {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤",     sp:"250ml×3개", url:"https://link.coupang.com/a/jp9M6GEfeK?subId=lc"},
+        {k:"scrub",   nm:"스카치브라이트 무세제 매직클리너",   sp:"40매", url:"https://link.coupang.com/a/jp9BxmyHPU?subId=lc"},
+        {k:"slipper", nm:"샤바스 물콸콸 물빠짐 욕실화",       sp:"2종 1세트", url:"https://link.coupang.com/a/jrqbCv7YuO?subId=lc"}
       ]
     },
     C: {
       code: "C",
       nm: "입주청소 5종 세트",
       lead: "입주청소를 맡겨도 스위치·문손잡이·줄눈·바닥은 남습니다. 첫날 한 번에 돌리는 순서대로 청소도구·세제 다섯 개만 골랐습니다.",
-      total: 95210,
       items: [
-        {k:"scrub",   nm:"스카치브라이트 무세제 매직클리너",   sp:"40매",      pr:23900, url:"https://link.coupang.com/a/jp9BxmyHPU"},
-        {k:"mop",     nm:"코멧 밀대걸레 + 극세사 3개입",       sp:"1세트",     pr:15660, url:"https://link.coupang.com/a/jrp9z3PwKO"},
-        {k:"dish",    nm:"살림백서 구연산 주방세제",           sp:"4L×2개",    pr:16150, url:"https://link.coupang.com/a/jrpV0Wj68y"},
-        {k:"laundry", nm:"액츠 실내건조 세탁세제",             sp:"2.7L×3개",  pr:24650, url:"https://link.coupang.com/a/jrpTLO6zGm"},
-        {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤",     sp:"250ml×3개", pr:14850, url:"https://link.coupang.com/a/jp9M6GEfeK"}
+        {k:"scrub",   nm:"스카치브라이트 무세제 매직클리너",   sp:"40매", url:"https://link.coupang.com/a/jp9BxmyHPU?subId=lc"},
+        {k:"mop",     nm:"코멧 밀대걸레 + 극세사 3개입",       sp:"1세트", url:"https://link.coupang.com/a/jrp9z3PwKO?subId=lc"},
+        {k:"dish",    nm:"살림백서 구연산 주방세제",           sp:"4L×2개", url:"https://link.coupang.com/a/jrpV0Wj68y?subId=lc"},
+        {k:"laundry", nm:"액츠 실내건조 세탁세제",             sp:"2.7L×3개", url:"https://link.coupang.com/a/jrpTLO6zGm?subId=lc"},
+        {k:"mold",    nm:"스웰데이 곰팡이제거제 고농축 젤",     sp:"250ml×3개", url:"https://link.coupang.com/a/jp9M6GEfeK?subId=lc"}
       ]
     }
   };
-  var GOLDBOX_URL = "https://link.coupang.com/a/jsSY4jBEv6";  // 쿠팡 파트너스 공식 골드박스 간편링크
+  var GOLDBOX_URL = "https://link.coupang.com/a/jsSY4jBEv6?subId=goldbox-lc";  // 쿠팡 파트너스 공식 골드박스 간편링크
   /* 공식 검색 위젯 발급본(2026-12-14): Logo01 crS9P2(75px), Favicon01 crS986(36px).
      iframe은 DPR 2~3 모바일에서 내부 레이아웃이 반토막나 잘려 보여서, 위젯이 실제로 여는
      /re/AFFSRP?pageKey= 검색 링크를 폼으로 직접 씁니다(lptag=AF2753763 유지). */
@@ -774,7 +814,7 @@
   function q1(){
     var keys = ["s1","s2","s3","s4","s5"];
     return '<section class="fadein">'+progress()+
-      '<a class="kit-top" href="move-in-kit.html" data-intent="kit_entry_top">이사 첫날 장바구니 A~D 4세트<span>열기 →</span></a>'+
+      '<a class="kit-top" href="move-in-kit.html?src='+encodeURIComponent(window.__CTA_SRC || "direct")+'" data-intent="kit_entry_top">이사 첫날 장바구니 A~D 4세트<span>열기 →</span></a>'+
       '<p class="q-kicker">Q1 · 집 크기와 짐</p>'+
       '<h1>이사할 집은<br>어느 정도인가요?</h1>'+
       '<p class="q-sub">짐의 양은 평수보다 가전·가구가 결정합니다.<br>가장 가까운 칸 하나만 고르세요.</p>'+
@@ -848,12 +888,12 @@
   function kitEntry(){
     return '<div class="solve">'+
       '<h2 class="solve-h">'+IC.box+' 이사 첫날 장바구니 4세트</h2>'+
-      '<p class="solve-sub">견적·계약과 별개로, 입주 첫날 사야 하는 것만 상황별 네 세트로 묶었습니다. 세트를 고르고 없는 것만 체크하면 합계가 바로 나옵니다.</p>'+
+      '<p class="solve-sub">견적·계약과 별개로, 입주 첫날 사야 하는 것만 상황별 네 세트로 묶었습니다. 세트를 고르고 없는 것만 체크하면 됩니다.</p>'+
       '<article class="item main">'+
         '<div class="item-top"><span class="rank">장바구니</span><span class="nm">입주 첫날 없는 것만 체크하는 A~D 4세트</span></div>'+
-        '<p class="why">A 한파·결로 5종 104,670원, B 욕실·냄새 4종 78,750원, C 입주청소 5종 95,210원, D 수납·정리 5종 91,920원. 전부 로켓배송 1만~4만 원대이고, 이미 있는 건 체크를 풀면 그만큼 빠집니다.</p>'+
-        '<div class="chips"><span class="chip">로켓배송</span><span class="chip">A~D 4세트</span><span class="chip">체크하면 합계</span></div>'+
-        '<a class="cta" href="move-in-kit.html" data-intent="kit_entry">장바구니 체크리스트 열기 '+IC.out+'</a>'+
+        '<p class="why">A 한파·결로 5종, B 욕실·냄새 4종, C 입주청소 5종, D 수납·정리 5종. 전부 로켓배송 상품이고, 이미 있는 건 체크를 풀면 됩니다.</p>'+
+        '<div class="chips"><span class="chip">로켓배송</span><span class="chip">A~D 4세트</span><span class="chip">체크리스트</span></div>'+
+        '<a class="cta" href="move-in-kit.html?src='+encodeURIComponent(window.__CTA_SRC || "direct")+'" data-intent="kit_entry">장바구니 체크리스트 열기 '+IC.out+'</a>'+
       '</article>'+
     '</div>';
   }
@@ -865,15 +905,13 @@
     var rows = s.items.map(function(it, i){
       return '<li><a href="'+it.url+'" target="_blank" rel="noopener sponsored" data-intent="set'+s.code+'_'+it.k+'" data-partner="coupang">'+
         '<span class="no2">'+(i+1)+'</span>'+
-        '<span class="snm">'+esc(it.nm)+' <span style="color:var(--ink-3)">· '+esc(it.sp)+'</span></span>'+
-        '<span class="spr">'+man2(it.pr)+'원</span>'+IC.out+'</a></li>';
+        '<span class="snm">'+esc(it.nm)+' <span style="color:var(--ink-3)">· '+esc(it.sp)+'</span></span>'+IC.out+'</a></li>';
     }).join('');
     return '<article class="setcard">'+
       '<div class="setcard-top"><span class="nm">'+esc(s.nm)+'</span><span class="bd">'+s.items.length+'종 세트</span></div>'+
       '<p class="lead">'+esc(s.lead)+'</p>'+
       '<ul class="setlist">'+rows+'</ul>'+
-      '<div class="settot"><span class="k">'+s.items.length+'종 합계</span><span class="v">'+man2(s.total)+'원</span></div>'+
-      '<p class="setnote">다 사지 않아도 됩니다. 지금 집에 없는 것만. 가격은 2026년 12월 쿠팡 판매가 기준이고 쿠폰·특가·재고에 따라 달라집니다.</p>'+
+      '<p class="setnote">다 사지 않아도 됩니다. 지금 집에 없는 것만. 상품 가격과 할인은 쿠팡 상품 페이지에서 확인하세요.</p>'+
     '</article>';
   }
 
@@ -899,11 +937,25 @@
         '<p class="se-h"><b>쿠팡에서 검색</b> — 여기 없는 물건은 검색어를 넣고 쿠팡에서 바로 찾으세요.</p>'+
         '<form class="seform" action="https://link.coupang.com/re/AFFSRP" method="get" target="_blank" rel="noopener sponsored" data-partner="coupang" data-ev="coupang_search">'+
           '<input type="hidden" name="lptag" value="AF2753763">'+
+          '<input type="hidden" name="subId" value="search-lc">'+
           '<input type="search" name="pageKey" placeholder="예: 이사박스, 커튼봉" aria-label="쿠팡에서 검색할 상품" required enterkeyhint="search">'+
           '<button type="submit" aria-label="쿠팡에서 검색">'+IC.search+'</button>'+
         '</form>'+
       '</div>'+
       '<p class="kwfine">골드박스와 검색은 쿠팡 파트너스 링크로 연결됩니다. 이 페이지를 거쳐 쿠팡에서 구매하시면 일정액의 수수료를 제공받고, 결제 금액은 달라지지 않습니다.</p>'+
+    '</div>';
+  }
+
+  /* 결과 첫 화면 1순위 추천 카드 */
+  function topPick(){
+    var p = COUPANG.items[0];
+    return '<div class="top-pick">'+
+      '<p class="tp-k">1순위 추천 · 이사 끝나면 그날 바로 쓰는 살림템</p>'+
+      '<div class="tp-row">'+
+        '<div class="tp-tx"><b>'+esc(p.name)+'</b><span>'+esc(p.spec)+' · '+esc(p.chips[0])+'</span></div>'+
+        '<a class="tp-go" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored" data-intent="top_pick" data-partner="coupang">쿠팡에서 보기 →</a>'+
+      '</div>'+
+      '<p class="adline cp-ad tp-disc">'+esc(COUPANG.disclosure)+'</p>'+
     '</div>';
   }
 
@@ -914,16 +966,15 @@
         '<p class="cp-spec">'+esc(p.spec)+'</p>'+
         '<p class="why">'+esc(p.why)+'</p>'+
         '<div class="chips">'+p.chips.map(function(c){ return '<span class="chip">'+esc(c)+'</span>'; }).join('')+'</div>'+
-        '<div class="cp-price"><b>'+esc(p.price)+'</b><span>'+esc(p.note)+'</span></div>'+
         '<a class="cta" href="'+esc(p.url)+'" target="_blank" rel="noopener sponsored" data-intent="cp_'+esc(p.key)+'" data-partner="coupang">쿠팡에서 상품 보기 '+IC.out+'</a>'+
       '</article>';
     }).join('');
     return '<h2 class="solve-h">'+IC.box+' 이사 끝나면 그날 바로 쓰는 살림템</h2>'+
-      '<p class="solve-sub">고민할 값이 아닌 것들만 골랐습니다. 이사 첫 주에 실제로 손이 가는 순서이고, 가격은 그대로 적었습니다.</p>'+
+      '<p class="solve-sub">고민할 값이 아닌 것들만 골랐습니다. 이사 첫 주에 실제로 손이 가는 순서입니다. 가격·할인은 쿠팡 상품 페이지에서 확인하세요.</p>'+
       '<p class="adline cp-ad">'+esc(COUPANG.disclosure)+'</p>'+
       cards+
       '<p class="adline cp-ad cp-ad-b">'+esc(COUPANG.disclosure)+'</p>'+
-      '<p class="link-note">표기 가격은 '+esc(COUPANG.updated)+' 쿠팡 판매가 기준입니다. 쿠폰·특가·재고에 따라 달라지고, 실제 결제 금액은 상품 페이지에서 확인하세요.</p>';
+      '<p class="link-note">상품 가격과 할인은 쿠팡에서 정하며 수시로 달라질 수 있습니다. 실제 결제 금액은 상품 페이지에서 확인하세요.</p>';
   }
 
   function result(){
@@ -1105,7 +1156,15 @@
         creditItems()+
       '</div>';
 
-    return '<section class="fadein">'+
+    var firstCp = COUPANG.items[0];
+    var sticky =
+      '<a class="sticky-cta" href="'+esc(firstCp.url)+'" target="_blank" rel="noopener sponsored" data-intent="sticky_1" data-partner="coupang">'+
+        '<span class="sc-lb">1순위</span>'+
+        '<span class="sc-tx">'+esc(firstCp.name)+'</span>'+
+        '<b>쿠팡에서 보기 →</b>'+
+      '</a>';
+
+    return '<section class="fadein res">'+
       '<p class="adline">이 페이지에는 쿠팡 파트너스 제휴 링크가 있고, 링크를 통해 구매하면 일정액의 수수료를 제공받습니다. 상품 가격은 쿠팡이 정합니다.</p>'+
       '<div class="res-head">'+
         '<span class="kicker">진단 완료</span>'+
@@ -1113,15 +1172,17 @@
         '<p>'+esc(subText(mv))+'</p>'+
       '</div>'+
       focusNote+
+      topPick()+
       sumCard+
+      cpBlock()+
       (focusKey === "rental" ? rentalCard + netCard + moveCard
         : focusKey === "net" ? netCard + moveCard + rentalCard
         : moveCard + rentalCard + netCard)+
       plan+
-      cpBlock()+
       setBlock()+
       kitEntry()+
       solve+
+      kwBlock()+
       '<div class="acts">'+
         '<button class="btn primary" type="button" id="shareBtn" data-intent="share">'+IC.share+' 결과 공유</button>'+
         '<button class="btn" type="button" id="againBtn">'+IC.again+' 다시 진단</button>'+
@@ -1137,12 +1198,11 @@
         '</article>'+
       '</div>'+
 
-      kwBlock()+
-
       '<p class="foot"><b>홀리템 모먼츠 · 이사 준비 진단</b><br>'+
       '이 진단은 공개된 통계와 약관을 정리한 참고 자료이고, 금액을 보장하지 않습니다. 이사 견적 평균은 자리톡 공개 집계(포장이사 4,228건·입주청소 5,594건, 2026년 조회)이며 날짜 할증 20~30%와 사다리차 12만~31만원은 업체·플랫폼 공개 요금표를 교차 확인한 값입니다. 렌탈 위약금은 소비자분쟁해결기준(공정위 고시 제2025-14호) 장기 물품대여서비스업 기준선이고, 인터넷 할인반환금은 통신 3사 약관 산식에 공개 요금 예시를 적용한 값입니다.<br>'+
-      '이사·청소 견적은 업체가 제시하는 금액이고, 이 페이지는 어느 업체와도 계약을 대신하지 않습니다. 살림 장비 카드의 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 받습니다.</p>'+
-    '</section>';
+      '이사·청소 견적은 업체가 제시하는 금액이고, 이 페이지는 어느 업체와도 계약을 대신하지 않습니다. 살림 장비 카드의 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 받습니다. 상품 가격과 할인은 쿠팡이 정하며 수시로 달라질 수 있습니다.</p>'+
+    '</section>'+
+      sticky;
   }
 
   function movePanel(){
