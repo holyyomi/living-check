@@ -71,16 +71,19 @@
   }, true);
 
   /* 유입 src(인스타·스레드 등)를 내부 앱 링크에도 그대로 전달합니다. */
-  document.querySelectorAll("a[href]").forEach(function(a){
-    var h = a.getAttribute("href") || "";
-    if(!(h.indexOf("move-in-kit.html") === 0 || h.indexOf("https://holyyomi.github.io/") === 0)) return;
-    try{
-      var u = new URL(h, location.href);
-      var src = window.__CTA_SRC || "direct";
-      if(src && src !== "direct") u.searchParams.set("src", src);
-      a.setAttribute("href", u.href);
-    }catch(e){}
-  });
+  function propagateSrc(){
+    document.querySelectorAll("a[href]").forEach(function(a){
+      var h = a.getAttribute("href") || "";
+      if(!(h.indexOf("move-in-kit.html") === 0 || h.indexOf("https://holyyomi.github.io/") === 0)) return;
+      try{
+        var u = new URL(h, location.href);
+        var src = window.__CTA_SRC || "direct";
+        if(src && src !== "direct") u.searchParams.set("src", src);
+        a.setAttribute("href", u.href);
+      }catch(e){}
+    });
+  }
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", propagateSrc); } else { propagateSrc(); }
 })();
 </script>
 
