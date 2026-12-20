@@ -5,8 +5,10 @@
 <meta name="google-site-verification" content="o1Z9KLa__V076ZPPwPuMMGLlXCPHLdJXH5BtSFXc22Q" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이사 견적 진단 10초, 렌탈 위약금·인터넷 약정까지</title>
-<meta name="description" content="집 크기와 이사 날짜, 렌탈·인터넷 계약 상태 네 가지만 고르면 이사비 평균과 렌탈 위약금, 인터넷 할인반환금까지 한 화면에서 계산해 드립니다.">
+<meta name="description" content="이사할 집 크기와 날짜, 렌탈·인터넷 계약 상태 4가지만 고르면 이사비 평균과 렌탈 위약금, 인터넷 할인반환금을 한 화면에서 계산합니다. 가입 없이 무료, 10초.">
+<link rel="canonical" href="https://holyyomi.github.io/living-check/">
 <meta property="og:title" content="이사 견적·렌탈 위약금·인터넷 약정, 10초 진단">
+<meta property="og:url" content="https://holyyomi.github.io/living-check/">
 <meta property="og:description" content="4문항, 10초. 이사 날짜를 잡은 사람이 30일 안에 결정하는 세 계약을 한 번에 확인합니다.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://holyyomi.github.io/living-check/og.png">
@@ -153,6 +155,17 @@
     color:var(--ink);text-decoration:none;font-size:12.6px;font-weight:700;line-height:1.45}
   .kit-top span{font-size:11.4px;font-weight:700;color:var(--green);white-space:nowrap}
   .kit-top:active{transform:scale(.995)}
+  /* 질문 화면 1탭 직링크 */
+  .qpick-wrap{margin:16px 0 0}
+  .qpick{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card);
+    border:1px solid var(--line-2);text-decoration:none;color:var(--ink);box-shadow:var(--shadow-soft)}
+  .qpick:active{background:var(--paper-2)}
+  .qpick .qp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .qpick .qp-k{font-size:10.8px;font-weight:800;color:var(--green);letter-spacing:.04em}
+  .qpick .qp-n{font-size:13.4px;font-weight:750;letter-spacing:-.02em;line-height:1.4}
+  .qpick .qp-n small{font-size:11.2px;font-weight:600;color:var(--ink-3)}
+  .qpick .qp-go{flex:none;font-size:12px;font-weight:800;color:var(--green);white-space:nowrap}
+  .qpad{margin:6px 0 0;font-size:10.8px;color:var(--ink-3);line-height:1.55}
   .kit-line{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--green-soft);
     border:1px solid rgba(11,122,99,.18);font-size:12.4px;line-height:1.62;color:var(--ink-2)}
   .kit-line b{color:var(--ink);font-weight:750}
@@ -803,6 +816,21 @@
       lo:120000 + dateSave, hi:310000 + dateSave};
   }
 
+  /* 질문 화면용 1탭 직링크 카드(쿠팡 파트너스 · 공식 대가성 문구 포함) */
+  function qPick(key, label){
+    var it = null;
+    for(var i = 0; i < COUPANG.items.length; i++){ if(COUPANG.items[i].key === key) it = COUPANG.items[i]; }
+    if(!it) return "";
+    return '<div class="qpick-wrap">'+
+      '<a class="qpick" href="'+esc(it.url)+'" target="_blank" rel="noopener sponsored" data-intent="qpick_'+esc(it.key)+'" data-partner="coupang">'+
+        '<span class="qp-tx"><span class="qp-k">'+esc(label)+'</span>'+
+        '<span class="qp-n">'+esc(it.name)+' <small>'+esc(it.spec)+'</small></span></span>'+
+        '<span class="qp-go">쿠팡에서 보기 →</span>'+
+      '</a>'+
+      '<p class="qpad">'+esc(COUPANG.disclosure)+'</p>'+
+    '</div>';
+  }
+
   function progress(){
     var n = state.step > 4 ? 4 : state.step;
     var label = state.step > 4 ? "진단 완료" : "10초 진단";
@@ -824,7 +852,7 @@
           '<span class="ic">'+o.tone+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div></section>';
+      }).join('')+'</div>'+qPick("mold", "이사 첫날 1순위")+'</section>';
   }
 
   function q2(){
@@ -838,7 +866,7 @@
           '<span class="ic">'+IC[k]+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>'+qPick("wind", "이사 온 집 창문부터")+
       '<button class="back" type="button" data-back="1">← 이전 질문</button></section>';
   }
 
@@ -853,7 +881,7 @@
           '<span class="ic">'+(k==="none"?IC.none:(k==="idk"?IC.ask:IC.water))+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>'+qPick("drain", "이사 첫 주 배수구 냄새")+
       '<button class="back" type="button" data-back="2">← 이전 질문</button></section>';
   }
 
@@ -868,7 +896,7 @@
           '<span class="ic">'+(k==="idk"?IC.ask:IC.wifi)+'</span>'+
           '<span class="tx"><span class="lb">'+o.lb+'</span><span class="sm">'+o.sm+'</span></span>'+
         '</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>'+qPick("scrub", "입주청소 뒤 남는 자국")+
       '<button class="back" type="button" data-back="3">← 이전 질문</button></section>';
   }
 

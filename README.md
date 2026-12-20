@@ -108,3 +108,10 @@ var PARTNERS = {
 - **최근 글 최신화**: 「살림값」 최근 글 3편을 21호(`strawberry-mold-storage-2026`)·20호(`deposit-405-after-tax-2026`)·19호(`card-tax-deduction-2026`) 라이브 URL로 교체(제목·날짜 포함).
 - **하단 고정 CTA바**: 390px 첫 화면에서 바로 누를 수 있는 `.sticky-cta` 추가(성에방지커버 3면, `subId=hub-sticky`, `data-intent="sticky_1"`). 본문 하단 여백도 96px로 늘려 가림 해소.
 - **브랜드 표기**: 헤더·제목·푸터를 `홀리픽샵 · 살림값` 기준으로 정리하고, 제휴 고지 아래에 `홀리픽샵(@holypickshop)이 운영하는 링크 모음 · 블로그 「살림값」 · 계산기·진단은 홀리템 모먼츠 이름으로 열립니다.` 안내 1줄 추가. 원 단위 가격·과장 표현 0건 유지.
+
+## 2026-12-20 · 유입-상품 동기화 · 질문 화면 1탭 직링크
+
+- **`links.html` 동기화**: 최상단 "이번 주 핵심 살림템 3"을 12/20 SNS·핀 소재로 교체 — 멀티탭(`jrpJhW5IOW?subId=hub-multi`), 옷걸이(`jrpXZl3nEW?subId=hub-hanger`), 손난로(`jpVmz4eO8y?subId=hub-heater`). 고정 CTA바도 1순위 멀티탭(`?subId=hub-sticky`)으로 맞췄습니다. 「살림값」 최근 글 3편은 22호 노인 일자리(`senior-job-2027-deadline`)·21호 딸기(`strawberry-mold-storage-2026`)·20호 정기예금(`deposit-405-after-tax-2026`).
+- **`living-check` 질문 화면 1탭 직링크**: Q1~Q4 하단에 `.qpick` 카드(`COUPANG.items`의 mold·wind·drain·scrub, `data-intent="qpick_*"`, `data-partner="coupang"`, 공식 대가성 문구 포함)를 추가했습니다. 클릭 시 `cta_click` + `coupang_click`(sub_id=lc).
+- **`move-in-kit.html` 첫 화면 직링크 3**: 히어로 아래 `.quick` 3버튼(멀티탭·옷걸이·제습제, `?subId=kit-quick`, `data-intent="quick_*"`).
+- **검색 스니펫**: `index.html` description을 "4가지·무료·10초" 혜택형으로 다듬고 canonical·og:url 추가. `move-in-kit.html` 제목·description에 "16종" 명시, canonical·og:url 추가.
