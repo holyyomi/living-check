@@ -101,3 +101,10 @@ var PARTNERS = {
 - **`move-in-kit.html`**: 모든 쿠팡 링크에 `?subId=kit`, 골드박스 `?subId=goldbox-kit`, 검색폼 hidden `subId=search-kit`을 붙였습니다. 가격·합계 표시를 빼고 체크한 개수만 보여줍니다.
 - **subId**: `living-check` 상품 링크 `?subId=lc` · 골드박스 `?subId=goldbox-lc` · 검색 `subId=search-lc`.
 - **GA4**: `cta_click`에 `partner`·`sub_id`를 싣고, `data-ev`가 붙은 요소는 `cta_click`을 함께 보내지 않습니다(중복 발화 제거). 쿠팡 링크 클릭은 전용 `coupang_click`(`partner`·`sub_id`·`src`·`intent`)으로도 보냅니다. 검색폼은 submit에서 `coupang_search` + `coupang_click`을 보냅니다.
+
+## 2026-12-20 · links.html 응급 수복
+
+- **죽은 버튼 복구**: 섹션 제목 옆 `<span>쿠팡 바로가기</span>`를 골드박스 간편링크 앵커(`https://link.coupang.com/a/jsSY4jBEv6?subId=hub-gold`, `target="_blank" rel="noopener sponsored"`, `data-ev="goldbox_click"`)로 교체.
+- **최근 글 최신화**: 「살림값」 최근 글 3편을 21호(`strawberry-mold-storage-2026`)·20호(`deposit-405-after-tax-2026`)·19호(`card-tax-deduction-2026`) 라이브 URL로 교체(제목·날짜 포함).
+- **하단 고정 CTA바**: 390px 첫 화면에서 바로 누를 수 있는 `.sticky-cta` 추가(성에방지커버 3면, `subId=hub-sticky`, `data-intent="sticky_1"`). 본문 하단 여백도 96px로 늘려 가림 해소.
+- **브랜드 표기**: 헤더·제목·푸터를 `홀리픽샵 · 살림값` 기준으로 정리하고, 제휴 고지 아래에 `홀리픽샵(@holypickshop)이 운영하는 링크 모음 · 블로그 「살림값」 · 계산기·진단은 홀리템 모먼츠 이름으로 열립니다.` 안내 1줄 추가. 원 단위 가격·과장 표현 0건 유지.
