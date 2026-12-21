@@ -115,3 +115,10 @@ var PARTNERS = {
 - **`living-check` 질문 화면 1탭 직링크**: Q1~Q4 하단에 `.qpick` 카드(`COUPANG.items`의 mold·wind·drain·scrub, `data-intent="qpick_*"`, `data-partner="coupang"`, 공식 대가성 문구 포함)를 추가했습니다. 클릭 시 `cta_click` + `coupang_click`(sub_id=lc).
 - **`move-in-kit.html` 첫 화면 직링크 3**: 히어로 아래 `.quick` 3버튼(멀티탭·옷걸이·제습제, `?subId=kit-quick`, `data-intent="quick_*"`).
 - **검색 스니펫**: `index.html` description을 "4가지·무료·10초" 혜택형으로 다듬고 canonical·og:url 추가. `move-in-kit.html` 제목·description에 "16종" 명시, canonical·og:url 추가.
+
+## 2026-12-21 · links.html 품번·검색창 허브 개편
+
+- **첫 화면**: 브랜드 미션 장문(hero)과 안내 문단을 빼고, 상단에 확정형 대가성 고지 1줄 → 실시간 검색창(`#q`) → 빠른 검색(오늘의 품번 011·보풀·얼룩·멀티탭) 순으로 배치. 골드박스 간편링크(`?subId=hub-gold`)는 「쿠팡 추천템」 섹션 머리에 유지.
+- **품번 체계 `001~011`(최신 역순)**: 스레드 소재와 같은 번호 — 011 마이비 얼룩제거제 330ml(`hub-stain`) · 010 한경희 보풀제거기 HAAN-FS3000(`hub-lint`) · 009 소싱 제로 신발 건조기(`hub-dryer`) · 008 번개표 멀티탭(`hub-multi`) · 007 코멧 옷걸이(`hub-hanger`) · 006 핫뜨하트 손난로(`hub-heater`) · 005 스카치브라이트 수세미 · 004 브레프 변기 세정제 · 003 크리넥스 키친타올 · 002 코멧 필터 샤워기 · 001 다우니 섬유유연제(`hub-005`~`hub-001`). 품번 001~005는 12/20 링크 풀 v2의 0핀 상품.
+- **검색**: 입력 즉시 `data-no`(품번: `11`=`011`)·`data-cat`·`data-kw`·카드 문구로 필터링. 품번에 없는 숫자는 상품명·규격으로 이어 찾고, 일치 항목이 없으면 빈 상태 안내. 세트 A~D·계산기 4종·「살림값」 최신 글(23·22·21호)도 같은 검색에 걸립니다.
+- **유지**: GA4 `cta_click`·`coupang_click`(sub_id·intent·src) 계측 코드와 `?src=` 전달 로직은 그대로. 고정 CTA바는 품번 011(`?subId=hub-sticky`, `data-intent="sticky_1"`). 원 단위 가격·과장 표현 0건.
