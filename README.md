@@ -122,3 +122,12 @@ var PARTNERS = {
 - **품번 체계 `001~011`(최신 역순)**: 스레드 소재와 같은 번호 — 011 마이비 얼룩제거제 330ml(`hub-stain`) · 010 한경희 보풀제거기 HAAN-FS3000(`hub-lint`) · 009 소싱 제로 신발 건조기(`hub-dryer`) · 008 번개표 멀티탭(`hub-multi`) · 007 코멧 옷걸이(`hub-hanger`) · 006 핫뜨하트 손난로(`hub-heater`) · 005 스카치브라이트 수세미 · 004 브레프 변기 세정제 · 003 크리넥스 키친타올 · 002 코멧 필터 샤워기 · 001 다우니 섬유유연제(`hub-005`~`hub-001`). 품번 001~005는 12/20 링크 풀 v2의 0핀 상품.
 - **검색**: 입력 즉시 `data-no`(품번: `11`=`011`)·`data-cat`·`data-kw`·카드 문구로 필터링. 품번에 없는 숫자는 상품명·규격으로 이어 찾고, 일치 항목이 없으면 빈 상태 안내. 세트 A~D·계산기 4종·「살림값」 최신 글(23·22·21호)도 같은 검색에 걸립니다.
 - **유지**: GA4 `cta_click`·`coupang_click`(sub_id·intent·src) 계측 코드와 `?src=` 전달 로직은 그대로. 고정 CTA바는 품번 011(`?subId=hub-sticky`, `data-intent="sticky_1"`). 원 단위 가격·과장 표현 0건.
+
+
+## 2026-12-27 · year-end-check.html (연말 놓친 돈 30초 진단기 신규 서브페이지)
+
+- **`year-end-check.html` 신규**: 5문항 원클릭 체크 → 놓칠 뻔한 세액·혜택 범위(고향사랑기부·연금저축·IRP·에너지바우처), 주택청약 소득공제 별도 표시, 마감 시각 순 체크리스트, 「살림값」 직링크 7편(38·39·10·36·15·8·37호), 결과 공유·복사.
+- **호스팅**: 새 GitHub 저장소 생성 권한이 없어 `living-check` Pages의 서브페이지로 배포. 주소 `https://holyyomi.github.io/living-check/year-end-check.html`.
+- **`links.html` 연결**: 「계산기 · 진단」 섹션 5종으로 늘리고 `year-end-check.html?src=links` 행 추가(`data-intent="hub_app_yearend"`, `data-item="app"`).
+- **GA4**: 같은 측정 ID `G-S65TFCQT4G`, `__CTA_APP="year-end-check"`. `cta_click`(intent `ye_art_*`·`share`·`copy_result`·`ye_winter`·`ye_links`·`ye_blog`) + `quiz_start`·`quiz_answer`·`result_view`·`checklist_toggle`·`reset_click`.
+- **제휴 없음**: 이 페이지 자체에는 쿠팡 링크 없음(하단 `links.html` 안내 문구만).
