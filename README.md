@@ -131,3 +131,11 @@ var PARTNERS = {
 - **`links.html` 연결**: 「계산기 · 진단」 섹션 5종으로 늘리고 `year-end-check.html?src=links` 행 추가(`data-intent="hub_app_yearend"`, `data-item="app"`).
 - **GA4**: 같은 측정 ID `G-S65TFCQT4G`, `__CTA_APP="year-end-check"`. `cta_click`(intent `ye_art_*`·`share`·`copy_result`·`ye_winter`·`ye_links`·`ye_blog`) + `quiz_start`·`quiz_answer`·`result_view`·`checklist_toggle`·`reset_click`.
 - **제휴 없음**: 이 페이지 자체에는 쿠팡 링크 없음(하단 `links.html` 안내 문구만).
+
+## 2026-12-28 · links.html 허브 개편 + 쿠팡 귀속 복구(채널 holypickhub)
+
+- **쿠팡 채널 ID `holypickhub` 신설**(12/28 · 파트너스 → 마이페이지 → 채널 아이디 관리 · 8~20자 영숫자. `holyhub`는 7자로 형식 미달 → `holypickhub`로 등록) · 간편 링크 만들기에서 채널 `holypickhub` 선택 후 **정식 링크 18건 재발급**(품번 001~017 + 골드박스). `?subId=` 수동 부착·임의 subId(`hub-*`) 0건. 전 링크 `curl -sI`(HEAD만) 302 Location `lptag=AF2753763`·`subid=holypickhub`·`pageValue/itemId` 일치 확인.
+- **계산기·진단 5종을 품번 목록 위(첫 화면)로**: `year-end-check.html`(연말 놓친 돈 30초 진단기)을 `.feat` 피처 카드(짙은 그린 + `12월 31일 마감` 배지 + `30초 진단 시작하기`)로 1순위 배치, 나머지 4종은 2~5번 행.
+- **품번 001~017**: 이번 주 최근 발행분 — 017 크리넥스 빨아쓰는 위생행주 블루 72매 6개(핀 90호)·016 필립스 3000 시리즈 무선 전기 주전자 HD9318/00(핀 89호) 추가 · 「오늘의 품번」·하단 고정 CTA바 = 016 · 빠른 검색 주전자·행주·보풀.
+- **「살림값」 최신 글 3편**: 31·32·33호 → **40호 배당 매수 마지막 날(12/28) · 39호 주택청약종합저축(12/27) · 38호 고향사랑기부제(12/27)**.
+- 검증: 로컬 390/1440 가로 넘침 0(다크 모드 포함) · 라이브 HTTP 200 · `attachments/2026-12-28/p0-links-html-live.png`.
